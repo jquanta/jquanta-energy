@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#222" role="img" aria-label="The same car on the same day. On the left, at one o'clock in the afternoon, the sun shines, a wind turbine turns, and coins come out of the charger. On the right, at eight o'clock in the evening, it is dark, and coins go into the charger">
+<clipPath id="card"><rect width="800" height="420" rx="12"/></clipPath>
+<g clip-path="url(#card)"><rect width="800" height="420" fill="#f4f7fb"/>
+<rect x="0" y="66" width="400" height="354" fill="#cfe6f7"/><rect x="400" y="66" width="400" height="354" fill="#27364f"/>
+<rect x="0" y="342" width="400" height="78" fill="#9ccc8a"/><rect x="400" y="342" width="400" height="78" fill="#3d5a4a"/></g>
+<text x="400" y="46" font-size="24" font-weight="bold" text-anchor="middle">The same car, the same charger, the same day</text>
+<circle cx="66" cy="126" r="28" fill="#ffc933"/><g stroke="#ffc933" stroke-width="5" stroke-linecap="round"><path d="M66 84v-8M66 168v8M24 126h-8M108 126h8M36 96l-6-6M96 156l6 6M96 96l6-6M36 156l-6 6"/></g>
+<path d="M728 104a26 26 0 1 0 22 40a22 22 0 1 1-22-40Z" fill="#f3e6a8"/>
+<g transform="translate(330 190)"><path d="M-4 0h8l4 152h-16Z" fill="#fff"/><g fill="#fff" stroke="#8aa3b8"><path id="b" d="M0 0q-10-34 0-74q8 40 0 74Z"/><use href="#b" transform="rotate(120)"/><use href="#b" transform="rotate(240)"/></g><circle r="6" fill="#8aa3b8"/></g>
+<g id="car"><path d="M60 330v-28q0-10 12-12l22-3 24-30q6-7 16-7h52q10 0 16 7l22 30 14 3q12 2 12 12v28Z" fill="#c8452f"/><path d="M106 287l18-23q4-4 10-4h22v27ZM166 260h20q6 0 10 4l16 23h-46Z" fill="#e9f3fb"/><circle cx="100" cy="332" r="19" fill="#222"/><circle cx="100" cy="332" r="8" fill="#ccc"/><circle cx="210" cy="332" r="19" fill="#222"/><circle cx="210" cy="332" r="8" fill="#ccc"/></g>
+<use href="#car" x="400"/>
+<g id="box"><rect x="282" y="268" width="30" height="74" rx="5" fill="#fff" stroke="#555" stroke-width="3"/><path d="M299 282l-10 18h8l-3 16 11-20h-8Z" fill="#e0a800"/><path d="M282 322q-14 14-20-8l-14-4" fill="none" stroke="#111" stroke-width="4"/></g>
+<use href="#box" x="400"/>
+<g font-weight="bold" font-size="22"><text x="124" y="118">13:00</text><text x="424" y="118" fill="#fff">20:00</text></g>
+<text x="124" y="146">sun, wind and a holiday</text><text x="424" y="146" fill="#fff">everybody is cooking</text>
+<g font-weight="bold" font-size="20" text-anchor="middle"><text x="200" y="394">You get €5.48</text><text x="600" y="394" fill="#fff">You pay €1.96</text></g>
+<g fill="#ffc933" stroke="#9a7400" stroke-width="2"><circle cx="172" cy="226" r="12"/><circle cx="204" cy="212" r="12"/><circle cx="236" cy="222" r="12"/></g>
+<g fill="#ffc933" stroke="#9a7400" stroke-width="2"><circle cx="672" cy="236" r="12"/></g>
+</svg>
