@@ -194,7 +194,7 @@ The cars could help: with 19 cars charging at that hour, it fits again. But then
 
 ## What it means for people
 
-In the Netherlands, this isn't about the future. In many places, the grid is full. New schools, shops and homes have to wait for a connection, sometimes for years. Thicker cables are coming, but there aren't enough people to dig them in.
+In the Netherlands, this isn't about the future. In many places, the grid is full. In the middle of the country, there has been no room for new connections since July 2026. A school or a shop that wants one goes on a waiting list. Thicker cables are coming, but there aren't enough people to dig them in.
 
 Smart charging sounds perfect. But who decides? With our program, somebody else chooses when your car charges. What if you have to go to the hospital at night, and the battery is empty? A good plan always leaves something in it, or has a button "now!". And who may press that button: everybody, or only the one who pays more?
 
@@ -236,6 +236,6 @@ Finished, or really stuck? There is a solution as well. Ask your parent or teach
 - **What a home uses:** the profile H25 of the BDEW, from the free program [demandlib](https://github.com/oemof/demandlib).
 - **The houses:** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), with the Open Database License.
 - **The sun:** ERA5 of the [Copernicus Climate Change Service](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels), of the European Union.
-- **The full grid:** [what the city of Utrecht says about it](https://www.utrecht.nl/wonen-en-leven/duurzame-stad/vol-stroomnet) (in Dutch).
+- **The full grid:** [what the Dutch government says about it](https://www.rijksoverheid.nl/vraag-en-antwoord/energie-thuis/kan-ik-nog-een-nieuwe-aansluiting-of-verzwaring-krijgen-in-de-regio-utrecht) (in Dutch).
 
 This is the last exercise about energy, for now. Do you want to know more about electricity itself? Try [JQuanta Physics](https://jquanta.dev/physics/).

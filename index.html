@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JQuanta Energy</title>
+  <meta name="description" content="Find out how we get our electricity and heat, in Java, with real data. Exercises to discover energy, power grids and programming.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jquanta.dev/energy/">
+  <meta property="og:site_name" content="JQuanta Energy">
+  <meta property="og:title" content="JQuanta Energy: find out how we get our electricity and heat">
+  <meta property="og:description" content="Discover energy, power grids and programming together, in Java. Free for everybody.">
+  <meta property="og:image" content="https://jquanta.dev/energy/docs/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="JQuanta Energy. A map of the North Sea with wind turbines, and six cables between the countries around it. The one from Norway to the Netherlands is orange">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="exercises/docs/exercise.css">
+  <link rel="stylesheet" href="https://jquanta.dev/shared/homepage.css">
+  <script src="https://jquanta.dev/shared/homepage.js" defer></script>
+  <style>
+    /* The colors of the picture. All other styling is shared with our other sites */
+    :root { --tint: light-dark(#ddefee, #1f4543); }
+    .sea { fill: var(--tint); }
+    .land { fill: var(--box); stroke: var(--soft); stroke-linejoin: round; }
+    .cable { fill: none; stroke: var(--soft); stroke-width: 2; stroke-dasharray: 5 4; }
+    .cable.here { stroke: var(--accent); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; }
+    .end { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+    .pole { stroke: var(--text); stroke-width: 2.4; }
+    .blade, .hub { fill: var(--text); }
+    .sheet { fill: none; stroke: var(--text); stroke-width: 3; }
+  </style>
+  <script>
+    // Light or dark, if you have chosen one here or on one of the other websites
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<a class="up" href="https://jquanta.dev/">← All sciences</a>
+<button class="theme" type="button" hidden></button>
+<main>
+  <div class="hero">
+    <div>
+      <div class="name long">
+        <h1>JQuanta Energy</h1>
+        <a class="stamp" href="#types"><strong>Strongly typed</strong> with power and prices</a>
+      </div>
+      <p class="lead"><strong>Find out how we get our electricity and heat, in Java.</strong> You start with a question about a house, a car or a country, and find the answer with a small program and real data. Often, it’s not what people shout about it.</p>
+      <p class="go"><a class="main" href="exercises/docs/level-1/1_heat_pump_or_gas/heat_pump_or_gas.html">Start with exercise 1</a> <a href="https://github.com/jquanta/jquanta-energy">See the code on GitHub</a></p>
+    </div>
+    <figure>
+      <svg viewBox="-4 0 294 300" aria-hidden="true"><clipPath id="sheet"><rect width="286" height="292" rx="8"/></clipPath><g clip-path="url(#sheet)"><rect class="sea" width="286" height="292"/><path class="land" fill-rule="evenodd" d="M265 134L265 140L267 141L269 134L268 132L271 129L276 127L281 130L280 134L281 141L276 144L274 148L277 150L278 153L272 157L271 168L268 169L266 165L264 157L258 156L256 152L256 148L255 144L253 142L252 140L258 139L261 135L261 133L264 132ZM246 143L249 152L249 158L246 161L243 161L235 157L232 151L232 146L240 143L244 145ZM-6 213L-2 213L2 215L1 211L2 210L5 214L8 214L5 213L2 208L3 205L5 201L3 200L3 196L5 194L6 189L1 189L-6 180L-6 173L-5 169L-1 165L3 164L-6 164L-6 45L-1 44L3 44L2 52L-0 55L-6 60L-6 76L-4 75L3 77L20 76L24 79L25 83L21 90L17 103L11 113L-2 119L6 118L10 121L9 123L8 124L4 125L-3 130L-6 129L3 132L6 130L11 130L19 134L27 145L35 172L45 178L55 189L53 192L59 205L52 201L45 201L52 202L59 209L62 213L63 218L58 226L62 229L64 228L67 224L76 224L82 226L86 230L87 232L88 239L85 249L82 252L79 253L80 257L78 258L74 258L70 260L73 261L73 264L65 267L66 267L69 270L73 271L82 270L82 276L76 279L74 283L71 283L61 287L53 286L43 287L32 284L33 286L28 288L21 288L22 291L15 291L14 292L8 289L4 289L-4 291L-6 298L-6 275L1 275L14 260L8 264L4 265L-2 270L-6 269ZM34 1L34 -6L36 -6L36 -4ZM2 31L8 33L7 35L4 34L1 34L-1 32L-2 33L-3 31L-2 27L3 28ZM253 169L254 164L257 164L262 168L266 168L266 172L261 174ZM249 169L247 170L246 167L252 158ZM34 287L38 289L35 292L29 290ZM292 151L286 150L287 147L288 139L279 122L283 123L285 123L282 117L286 116L287 114L286 111L283 110L281 104L278 102L273 91L271 84L270 85L268 76L266 75L265 66L262 66L261 62L260 54L257 53L258 49L256 36L255 32L256 29L260 29L250 25L246 18L245 5L244 7L245 11L242 13L243 16L243 22L238 31L236 31L232 33L228 27L229 31L223 36L224 38L209 55L202 61L190 65L182 65L180 63L180 61L178 60L177 63L174 61L176 58L171 57L165 53L156 45L155 41L155 38L156 32L157 31L165 36L170 31L165 33L162 29L163 25L163 21L171 12L156 21L152 26L149 26L148 24L150 12L151 9L154 7L160 8L161 6L168 3L161 4L159 1L165 -6L161 -6L158 -4L155 3L149 9L148 6L150 -3L149 -5L292 -6L292 298L85 298L85 288L87 284L88 283L100 279L118 270L126 271L132 270L128 268L125 269L121 268L118 265L124 264L131 268L133 267L128 264L131 263L127 258L129 254L137 243L142 225L144 226L147 224L152 220L155 215L165 211L178 210L181 213L185 215L182 212L183 206L185 203L193 202L199 202L202 207L201 209L203 210L205 205L208 208L208 211L209 200L210 197L215 198L221 197L228 205L231 206L228 205L223 197L217 195L215 193L215 185L213 183L211 184L211 181L216 179L216 177L211 169L211 163L209 158L211 158L210 149L202 144L203 132L201 126L202 111L209 113L211 115L212 111L215 107L218 105L221 108L222 98L219 97L217 98L213 108L208 110L204 107L204 104L210 95L225 93L234 80L240 78L246 74L243 77L243 80L244 84L244 91L240 99L240 111L244 114L250 114L251 117L250 121L248 123L244 125L242 122L241 124L238 135L233 136L235 139L228 147L229 154L225 161L229 162L230 165L230 168L233 169L235 172L235 175L233 179L237 178L239 181L241 180L248 183L253 181L254 184L253 188L249 191L250 193L260 195L267 189L272 188L281 179L289 180L291 184Z"/><path class="cable" d="M70 268Q77 267 84 264Q91 262 102 259Q114 256 128 254M212 146Q203 150 189 162Q174 175 171 185Q167 196 169 200Q170 204 179 210M175 13Q165 19 157 23Q149 26 126 49Q103 72 75 108Q46 144 29 158M212 146Q203 151 183 157Q164 162 141 172Q117 181 95 196Q73 211 68 213Q62 216 53 225M198 57Q201 69 206 81Q210 94 227 116"/><path class="cable here" d="M179 56Q171 69 165 100Q160 131 161 159Q162 187 165 195Q169 204 179 210"/><g transform="translate(93 144) scale(1.25)"><path class="pole" d="M0 0V26"/><path class="blade" transform="rotate(15)" d="M0 0L-1.5 -5L0 -17L1.5 -5ZM0 0L5 1.2L14.7 8.5L3.6 3.8ZM0 0L-3.6 3.8L-14.7 8.5L-5 1.2Z"/><circle class="hub" r="2"/></g><g transform="translate(110 115) scale(1)"><path class="pole" d="M0 0V26"/><path class="blade" transform="rotate(40)" d="M0 0L-1.5 -5L0 -17L1.5 -5ZM0 0L5 1.2L14.7 8.5L3.6 3.8ZM0 0L-3.6 3.8L-14.7 8.5L-5 1.2Z"/><circle class="hub" r="2"/></g><g transform="translate(105 178) scale(1)"><path class="pole" d="M0 0V26"/><path class="blade" transform="rotate(-10)" d="M0 0L-1.5 -5L0 -17L1.5 -5ZM0 0L5 1.2L14.7 8.5L3.6 3.8ZM0 0L-3.6 3.8L-14.7 8.5L-5 1.2Z"/><circle class="hub" r="2"/></g></g><circle class="end" cx="179" cy="56" r="6"/><circle class="end" cx="179" cy="210" r="6"/><rect class="sheet" x="1.5" y="1.5" width="283" height="289" rx="7"/></svg>
+      <figcaption><strong>Help from the mountains.</strong> In a week without wind, in November 2024, electricity from Norway came through this cable to the Netherlands, in every single hour. <a href="exercises/docs/level-3/1_week_without_wind/week_without_wind.html">Was it enough?</a></figcaption>
+    </figure>
+  </div>
+
+  <h2 id="goal">Our goal</h2>
+  <div class="text">
+    <p><strong>We want young people to discover energy and programming together, because each makes the other easier to understand.</strong></p>
+    <p>Everybody has an opinion about windmills, heat pumps and electric cars. Few people have calculated anything. You can: it takes a small program, and the weather and the prices of a real day. And a program is more fun to write if somebody could use the answer.</p>
+    <p>That is why we want:</p>
+    <ul>
+      <li><strong>Questions first.</strong> Every exercise starts with something that you want to know, not with a formula.</li>
+      <li><strong>Real data.</strong> Real wind, real prices and real houses. You always see <a href="https://github.com/jquanta/jquanta-energy#real-data">where they come from</a>, and how sure we are.</li>
+      <li><strong>No side to choose.</strong> We don’t tell you what is best. You find out what each choice costs, and what it gives.</li>
+      <li><strong>Mistakes that help you.</strong> If you mix up power and energy, Java tells you before your program runs.</li>
+      <li><strong>Free for everybody.</strong> Use it at home or at school, change it, and share it.</li>
+    </ul>
+    <p>It is made for learning, from about 13 years old, and for the parents and teachers who help. <a href="docs/for_teachers.html">For teachers</a> shows which exercise fits your lesson, and what it needs from physics, chemistry and geography.</p>
+  </div>
+
+  <h2 id="types">Power isn’t energy</h2>
+  <div class="two">
+    <div>
+      <p>A kilowatt and a kilowatt-hour look nearly the same. Even newspapers mix them up. But one is how fast you use energy, and the other is how much you used. It’s like speed and distance.</p>
+      <p>Here, <code>Power</code> and <code>Energy</code> are <strong>two different types</strong>. A power times a time is an energy. And only an energy has a price: with an <code>EnergyPrice</code>, you get a cost in <code>Euro</code>.</p>
+    </div>
+    <pre><code>Power charger = new Power(11, Power.Unit.kW);
+Energy energy = charger.multiply(oneHour);
+
+Euro right = price.cost(energy);
+Euro wrong = price.cost(charger);
+
+error: incompatible types:
+Power cannot be converted to Energy</code></pre>
+  </div>
+
+  <h2 id="exercises">The exercises</h2>
+  <div class="tabs" role="tablist" aria-label="Levels" hidden>
+    <button role="tab" id="tab-1" aria-controls="level-1">Level 1 <span>age 13+</span></button>
+    <button role="tab" id="tab-2" aria-controls="level-2">Level 2 <span>age 15+</span></button>
+    <button role="tab" id="tab-3" aria-controls="level-3">Level 3 <span>age 17+</span></button>
+  </div>
+
+  <section class="level" id="level-1" role="tabpanel" aria-labelledby="tab-1">
+  <p class="text"><strong>Level 1.</strong> You need a little bit of Java, or somebody who can help you start. You write short methods, with many hints. The age is only a hint: if you are curious, just try.</p>
+  <ol class="cards">
+    <li><a href="exercises/docs/level-1/1_heat_pump_or_gas/heat_pump_or_gas.html"><img src="exercises/docs/level-1/1_heat_pump_or_gas/heat_leaks.svg" alt=""><h3>1. Heat pump or gas boiler?</h3></a><p>One burns gas, the other takes heat out of cold air. Which one is cheaper, and where?</p><p class="about">About how a house loses heat, prices, and CO₂</p></li>
+    <li><a href="exercises/docs/level-1/2_charge_the_car/charge_the_car.html"><img src="exercises/docs/level-1/2_charge_the_car/two_hours.svg" alt=""><h3>2. When do you charge the car?</h3></a><p>For some hours, you got money for using electricity. How much does waiting save?</p><p class="about">About a price for every hour, and what a negative price is</p></li>
+  </ol>
+  </section>
+
+  <section class="level" id="level-2" role="tabpanel" aria-labelledby="tab-2">
+  <p class="text"><strong>Level 2.</strong> You combine what you know, and you get fewer hints. Guess before you calculate: many answers are a surprise.</p>
+  <ol class="cards">
+    <li><a href="exercises/docs/level-2/1_store_the_wind/store_the_wind.html"><img src="exercises/docs/level-2/1_store_the_wind/four_stores.svg" alt=""><h3>1. How do you store the wind?</h3></a><p>Lift water, fill batteries or make hydrogen. How big does it have to be?</p><p class="about">About energy that you keep, and what gets lost</p></li>
+    <li><a href="exercises/docs/level-2/2_where_does_the_wind_farm_go/where_does_the_wind_farm_go.html"><img src="exercises/docs/level-2/2_where_does_the_wind_farm_go/two_places.svg" alt=""><h3>2. Where does the wind farm go?</h3></a><p>Far out, the wind is stronger, but the cable gets longer. Which square of the North Sea is the best?</p><p class="about">About the power of the wind, and the price of electricity</p></li>
+  </ol>
+  </section>
+
+  <section class="level" id="level-3" role="tabpanel" aria-labelledby="tab-3">
+  <p class="text"><strong>Level 3.</strong> You build the heart of the program yourself, and you check it against the real world. Then you decide how far you can trust it.</p>
+  <ol class="cards">
+    <li><a href="exercises/docs/level-3/1_week_without_wind/week_without_wind.html"><img src="exercises/docs/level-3/1_week_without_wind/gray_week.svg" alt=""><h3>1. A week without wind</h3></a><p>In November 2024, the wind nearly stopped. Where did the electricity come from?</p><p class="about">About supply and demand in every hour, and help from other countries</p></li>
+    <li><a href="exercises/docs/level-3/2_every_car_at_six/every_car_at_six.html"><img src="exercises/docs/level-3/2_every_car_at_six/transformer.svg" alt=""><h3>2. Every car charges at six</h3></a><p>There is enough electricity, and still the street can go dark. Can a program save it?</p><p class="about">About the peak, chance, and smart charging</p></li>
+  </ol>
+  </section>
+
+  <h2 id="chart">Draw your own chart</h2>
+  <div class="two">
+    <div>
+      <p>What did electricity cost in every hour of 1 May 2026? You need three steps:</p>
+      <pre><code>// 1. Create the chart
+SimpleChart chart =
+        new SimpleChart("A strange day");
+chart.setXAxis("Hour of the day");
+chart.setYAxis("Euros for one MWh");
+
+// 2. Add a dot for every hour
+for (HourPrice hour : prices) {
+    chart.addPoint("Netherlands", hour.hour(),
+            hour.price().perMegawattHour());
+}
+
+// 3. Show the chart
+chart.show();</code></pre>
+      <p>In <a href="exercises/docs/level-1/2_charge_the_car/charge_the_car.html">When do you charge the car?</a>, you find out why the line falls so far below zero. Do you need a map? That’s just as easy, with <code>WorldMap</code>.</p>
+    </div>
+    <a href="exercises/docs/level-1/2_charge_the_car/charge_the_car.html"><img class="chart" src="exercises/docs/level-1/2_charge_the_car/price_chart.png" alt="A line chart of the price on 1 May 2026. In the night, it is about 100 euros. After 8 o'clock, it falls, to nearly minus 500 euros at 13 o'clock. Then it climbs again, to 178 euros at 20 o'clock"></a>
+  </div>
+
+  <h2 id="start">Getting started</h2>
+  <div class="text">
+    <p>All you need is a computer, and everything is free. <a href="https://jquanta.dev/docs/getting_started.html">Getting started</a> shows you step by step how to install Java and run your first program.</p>
+    <p>Do you have Java 25 already? <a href="https://github.com/jquanta/jquanta-energy/archive/refs/heads/master.zip">Download everything</a> and begin with <a href="exercises/docs/level-1/1_heat_pump_or_gas/heat_pump_or_gas.html">Heat pump or gas boiler?</a> The weather and the prices are in the download, so after your first run, you can work without internet.</p>
+    <p>This project has just started. Did you try an exercise? <a href="https://github.com/jquanta/jquanta-energy/issues">Tell us</a> what you liked, and where you got stuck.</p>
+  </div>
+
+  <h2 id="library">The library</h2>
+  <div class="two">
+    <div>
+      <p>A wind turbine of 15 megawatts stands at sea, in a wind of 8 meters per second. What does it give in a day?</p>
+      <pre><code>WindTurbine turbine = WindTurbine.IEA_15_MW;
+Speed wind = new Speed(8, Speed.Unit.m_s);
+Duration day = new Duration(1, Duration.Unit.day);
+
+Energy energy = turbine.power(wind).multiply(day);</code></pre>
+      <p>The answer is 155 MWh: as much as 62 homes use in a whole year. The library reads the real data, and gives you types that know what they are. The charts and the maps are part of <a href="https://github.com/jquanta/jquanta-common">JQuanta Common</a>, which all subjects share.</p>
+    </div>
+    <dl>
+      <dt>Prices</dt><dd><code>EnergyPrice</code>, <code>Euro</code>, <code>PriceTable</code>: what electricity costs in every hour, in many countries</dd>
+      <dt>Weather</dt><dd><code>CityWeather</code>, <code>HourWeather</code>: how cold it was, and how much wind and sun there were</dd>
+      <dt>Places</dt><dd><code>WindSquare</code>, <code>ClimateSquare</code>: the wind and the depth of the North Sea, and the climate of Europe</dd>
+      <dt>The grid</dt><dd><code>WindTurbine</code>, <code>Interconnector</code>, <code>House</code>: where electricity is made, how it crosses the sea, and where it is used</dd>
+    </dl>
+  </div>
+
+  <h2 id="architecture">The architecture</h2>
+  <p class="text">There are layers. Your program asks a question, and the library reads the data and knows the prices, the wind and the cables. JQuanta Common knows the round Earth, and draws the maps and the charts. A layer never uses the ones above it.</p>
+  <p class="text">Energy isn’t a science of its own. It needs ideas from physics, chemistry and geography, and puts them to work. <a href="https://jquanta.dev/docs/architecture.html">Read more about the architecture</a>: the layers, what all subjects share, and how to add your own formula.</p>
+
+  <h2 id="lacour">What did Poul la Cour do for energy?</h2>
+  <div class="text">
+    <p>How do you read a book on a dark evening without wind, if your lamp needs a windmill? <a href="https://en.wikipedia.org/wiki/Poul_la_Cour">Poul la Cour</a> (1846–1908) was a teacher at a school in Askov, a village in Denmark. In 1891, he built a windmill that made electricity, and he saw the problem right away. You meet his work here:</p>
+    <ul>
+      <li><strong>Storing the wind.</strong> With the electricity, <a href="https://poullacour.dk/en/storing-wind-power">he split water into hydrogen and oxygen</a>, and kept the gases in tanks. For seven years, they lit the lamps of his school. In <a href="exercises/docs/level-2/1_store_the_wind/store_the_wind.html">How do you store the wind?</a>, you find out what that costs.</li>
+      <li><strong>The best blades.</strong> He put small windmills in a wind tunnel, one of the first in the world, and measured which shape gives the most. The design of a turbine in <a href="exercises/docs/level-2/2_where_does_the_wind_farm_go/where_does_the_wind_farm_go.html">Where does the wind farm go?</a> begins with the same question.</li>
+      <li><strong>Teaching others.</strong> From 1903 on, he helped to train electricians, about 20 every year, who brought electricity to villages all over the country.</li>
+    </ul>
+    <p>He stopped with hydrogen in 1902, because he couldn’t build a good engine for it. After that, his windmill gave electricity to the whole village, with a battery for calm days. And people are still working on the same question.</p>
+  </div>
+</main>
+<footer>Part of <a href="https://jquanta.dev/">Learn and play with science, in Java</a>, together with <a href="https://jquanta.dev/physics/">JQuanta Physics</a>, <a href="https://jquanta.dev/chemistry/">JQuanta Chemistry</a>, <a href="https://jquanta.dev/biology/">JQuanta Biology</a>, <a href="https://jquanta.dev/geography/">JQuanta Geography</a>, <a href="https://jquanta.dev/maths/">JQuanta Maths</a> and <a href="https://jquanta.dev/music/">JQuanta Music</a>.<br> Made by <a href="https://x.com/markhm">Mark Hissink Muller</a> and <a href="https://claude.com/claude-code">Claude Code</a>, with <a href="https://www.jfree.org/jfreechart/">JFreeChart</a> by David Gilbert and contributors, <a href="https://djunits.org/manual/">DJUnits</a> by Alexander Verbraeck and colleagues, prices from <a href="https://ember-energy.org">Ember</a>, and weather from the <a href="https://cds.climate.copernicus.eu">Copernicus Climate Change Service</a>. <a href="https://github.com/jquanta/jquanta-energy#real-data">All data and their licenses</a>.<br> Free to use, change and share under the <a href="https://github.com/jquanta/jquanta-energy/blob/master/LICENSE">BSD 3-Clause license</a>.</footer>
+</body>
+</html>
