@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#222" role="img" aria-label="Three ways to store electricity: water in a lake up in the mountains, a row of steel boxes with batteries, and tanks full of hydrogen. A wind turbine is at the left side">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" font-size="24" font-weight="bold" text-anchor="middle">Where do you leave the wind of today?</text>
+<path d="M0 340h800v68a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12Z" fill="#c9dcc0"/>
+<g transform="translate(90 170)"><path d="M-4 0h8l5 170h-18Z" fill="#fff" stroke="#8aa3b8"/><g fill="#fff" stroke="#8aa3b8" stroke-width="1.5"><path id="b" d="M0 0q-11-40 0-86q9 46 0 86Z"/><use href="#b" transform="rotate(120)"/><use href="#b" transform="rotate(240)"/></g><circle r="7" fill="#8aa3b8"/></g>
+<text x="90" y="372" text-anchor="middle" font-weight="bold">Wind</text>
+<path d="M190 340 268 158h92l72 182Z" fill="#8d8478"/><path d="M262 172h104l-8 24h-88Z" fill="#3f8fd2"/><path d="M364 186l58 140" stroke="#3f8fd2" stroke-width="7"/><path d="M400 340h60v-14h-60Z" fill="#3f8fd2"/>
+<rect x="404" y="302" width="30" height="24" rx="3" fill="#fff" stroke="#555" stroke-width="2"/>
+<text x="314" y="148" text-anchor="middle" font-weight="bold">Lift water</text>
+<g fill="#fff" stroke="#555" stroke-width="2.5"><rect x="484" y="296" width="62" height="44" rx="3"/><rect x="552" y="296" width="62" height="44" rx="3"/><rect x="518" y="250" width="62" height="44" rx="3"/></g>
+<g fill="#e0a800"><path id="z" d="M518 302l-10 18h8l-3 14 12-19h-8Z"/><use href="#z" x="68"/><use href="#z" x="34" y="-46"/></g>
+<text x="549" y="236" text-anchor="middle" font-weight="bold">Fill batteries</text>
+<g fill="#dbe9f6" stroke="#1f5fa8" stroke-width="3"><rect x="650" y="232" width="46" height="108" rx="22"/><rect x="706" y="232" width="46" height="108" rx="22"/></g>
+<g font-weight="bold" fill="#1f5fa8" text-anchor="middle"><text x="673" y="292">H₂</text><text x="729" y="292">H₂</text></g>
+<text x="701" y="218" text-anchor="middle" font-weight="bold">Make hydrogen</text>
+<text x="470" y="386" text-anchor="middle" font-size="20" fill="#a83521" font-weight="bold">How big must each one be for 1 GWh?</text>
+</svg>
