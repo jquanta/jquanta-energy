@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#222" role="img" aria-label="A row of houses in the evening, each with an electric car that is charging. All cables come together in one small transformer, that turns red">
+<clipPath id="card"><rect width="800" height="420" rx="12"/></clipPath>
+<g clip-path="url(#card)"><rect width="800" height="420" fill="#f4f7fb"/><rect y="66" width="800" height="354" fill="#33425e"/><rect y="282" width="800" height="138" fill="#4a5550"/></g>
+<text x="400" y="46" font-size="24" font-weight="bold" text-anchor="middle">18:00: everybody comes home</text>
+<g id="p"><path d="M206 172l48-40 48 40Z" fill="#8a4b38"/><rect x="214" y="172" width="80" height="92" fill="#c9a98a"/><g fill="#ffd96b"><rect x="226" y="184" width="20" height="20"/><rect x="262" y="184" width="20" height="20"/><rect x="226" y="220" width="20" height="20"/></g><rect x="262" y="222" width="20" height="42" fill="#5b3a2b"/>
+<path d="M216 304v-14q0-6 8-7l12-2 12-15q4-4 9-4h22q6 0 9 4l10 15 6 2q6 1 6 7v14Z" fill="#c8452f"/><path d="M243 281l9-11q2-2 6-2h26l9 13Z" fill="#dcebf7"/><circle cx="236" cy="305" r="9" fill="#111"/><circle cx="290" cy="305" r="9" fill="#111"/>
+<path d="M263 304v56" stroke="#ffc933" stroke-width="4"/></g>
+<use href="#p" x="118"/><use href="#p" x="236"/><use href="#p" x="354"/><use href="#p" x="472"/>
+<path d="M736 360H130" stroke="#ffc933" stroke-width="7"/>
+<g><rect x="42" y="288" width="96" height="88" rx="5" fill="#d9442b" stroke="#fff" stroke-width="3"/><path d="M42 288l10-14h76l10 14Z" fill="#a83521"/><path d="M96 298l-20 34h15l-6 30 24-40h-16Z" fill="#ffe38a"/></g>
+<text x="90" y="404" fill="#fff" font-weight="bold" text-anchor="middle">transformer</text>
+<text x="450" y="404" fill="#fff" font-weight="bold" text-anchor="middle">300 homes, one cable, 400 kilowatts</text>
+<text x="90" y="250" fill="#ffb3a3" font-size="20" font-weight="bold" text-anchor="middle">too much?</text>
+</svg>
