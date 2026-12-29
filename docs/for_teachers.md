@@ -1,6 +1,6 @@
 # For teachers: choose an energy exercise
 
-**Six exercises in which students answer a question about energy, with real data and a program of their own. This page helps you choose one, prepare it and discuss it.**
+**Seven exercises in which students answer a question about energy, with real data and a program of their own. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers and parents](https://jquanta.dev/docs/for_teachers.html) has everything that is the same for every subject: how you can help, how to install it, and what the three levels mean.
 
@@ -29,7 +29,7 @@ Energy isn't a science of its own. It takes ideas from several subjects and puts
 
 | Subject | The ideas that you need | Where |
 |---|---|---|
-| [Physics](https://jquanta.dev/physics/) | Power and energy, heat that leaks away, the energy of height, the energy of air that moves | All six exercises |
+| [Physics](https://jquanta.dev/physics/) | Power and energy, heat that leaks away, the energy of height, the energy of air that moves, current and resistance. [Why does a cable reel get hot?](https://jquanta.dev/physics/exercises/docs/level-1/18_why_does_a_cable_reel_get_hot/why_does_a_cable_reel_get_hot.html) is a short start | All seven exercises |
 | [Chemistry](https://jquanta.dev/chemistry/) | Burning gas gives CO₂. Splitting water gives hydrogen | Heat pump or gas boiler?, How do you store the wind? |
 | [Geography](https://jquanta.dev/geography/) | Climate, the depth of the sea, distances on a round Earth, countries that need each other | Heat pump or gas boiler?, Where does the wind farm go?, A week without wind |
 | [Maths](https://jquanta.dev/maths/) | Averages, percentages, and chance by trying it many times | Every car charges at six |
@@ -50,7 +50,8 @@ Energy has no chapter list of its own in most schools. The topics below come bac
 | Supply, demand and price | [When do you charge the car?](../exercises/docs/level-1/2_charge_the_car/charge_the_car.md) | `PriceTable`, `HourPrice`, `Euro` |
 | Countries that share electricity | [A week without wind](../exercises/docs/level-3/1_week_without_wind/week_without_wind.md), [When do you charge the car?](../exercises/docs/level-1/2_charge_the_car/charge_the_car.md) | `Interconnector` |
 | A full power grid | [Every car charges at six](../exercises/docs/level-3/2_every_car_at_six/every_car_at_six.md) | `House` |
-| **Not yet** | How a nuclear power plant works, geothermal energy, voltage and current in a cable, how the grid keeps its rhythm of 50 times per second, the energy that goes into making things, energy outside Europe |  |
+| Voltage, current and what a cable loses | [Why so many volts?](../exercises/docs/level-2/3_why_so_many_volts/why_so_many_volts.md) | `Electricity` and `PowerLine` are in JQuanta Physics |
+| **Not yet** | How a nuclear power plant works, geothermal energy, how the grid keeps its rhythm of 50 times per second, the energy that goes into making things, energy outside Europe |  |
 
 ## Choose an exercise
 
@@ -69,6 +70,7 @@ Short on time? After the step in the last column, students have the answer to th
 |---|---|---|---|
 | [1. How do you store the wind?](../exercises/docs/level-2/1_store_the_wind/store_the_wind.md) | Energy of height, batteries, hydrogen, what gets lost | An `interface`, records, one list with different kinds of things | Step 5 |
 | [2. Where does the wind farm go?](../exercises/docs/level-2/2_where_does_the_wind_farm_go/where_does_the_wind_farm_go.md) | The power of the wind, what decides the price of electricity | A `Map`, sorting by your own rule, maps in colors | Step 4 |
+| [3. Why so many volts?](../exercises/docs/level-2/3_why_so_many_volts/why_so_many_volts.md) | Power, current, heat in a wire | An array, small methods, a chart, searching, from an empty file. The √3 is in the library | Step 4 |
 
 ### Level 3: from about 17 years old
 
@@ -82,6 +84,7 @@ Short on time? After the step in the last column, students have the answer to th
 - When do you charge the car? before Every car charges at six. Both are about waiting for the right hour
 - How do you store the wind? before A week without wind. Its last step uses the same batteries
 - Where does the wind farm go? before A week without wind, for the power of a turbine
+- [Why does a cable reel get hot?](https://jquanta.dev/physics/exercises/docs/level-1/18_why_does_a_cable_reel_get_hot/why_does_a_cable_reel_get_hot.html), in JQuanta Physics, before Why so many volts? It is the first step, for level 1
 - [The long way around Africa](https://jquanta.dev/geography/exercises/docs/level-1/1_around_africa/around_africa.html), in JQuanta Geography, before Where does the wind farm go?, if distances on a round Earth are new
 
 ## Do it for real
@@ -92,6 +95,7 @@ Short on time? After the step in the last column, students have the answer to th
 | When do you charge the car? | Play the market: ten students sell electricity, ten buy it, and write a price on a card. Then the sun comes out, and there are fifteen sellers | Cards, pens |
 | How do you store the wind? | Lift a bottle of 1 liter one meter up, 360 times. That is 1 watt-hour. A phone battery holds about 15 | A bottle of water, patience |
 | Where does the wind farm go? | Make a small windmill of paper, and count its turns in front of a fan, close by and further away | Paper, a pin, a fan |
+| Why so many volts? | Find the power lines near you on a map, with their voltage. Then look at a real pylon from the road: how many wires hang together in a bundle? | [Open Infrastructure Map](https://openinframap.org/), binoculars |
 | A week without wind | Give everybody a card with what they need, such as 3 or 5. One group makes electricity, with a die for the wind. Every round, the sums must match | Cards, a die |
 | Every car charges at six | Let everybody pour a cup of water in one funnel, all at once. Then do it again, with a plan | A funnel, cups, a bucket |
 
@@ -107,6 +111,7 @@ Energy is about money too. In your class, there may be a family that can't pay f
 - **When do you charge the car?, step 1:** who would pay you to use electricity, and why don't they just stop their power plant?
 - **How do you store the wind?, step 2:** a ton of water falls half a kilometer, and gives only 1.19 kWh. Did you expect more?
 - **Where does the wind farm go?, step 2:** if the wind is twice as strong, there is eight times as much power. Why does a turbine not give eight times as much in a year?
+- **Why so many volts?, step 5:** a power line gets twice the voltage. How much less heat does it lose?
 - **A week without wind, step 5:** ten times as many turbines hardly help in the worst hour. Why not?
 - **Every car charges at six, step 3:** the street goes quickly from "never" to "always". Where else do you see that?
 
@@ -114,6 +119,7 @@ Energy is about money too. In your class, there may be a family that can't pay f
 
 - **Heat pump or gas boiler?, step 6:** gas is cheap in Budapest, because the government decides the price. Is that a real price?
 - **Where does the wind farm go?, step 4:** our price is lower than the real one. Why can the best place still be right?
+- **Why so many volts?, step 4:** at 110 kV, the program calculates the heat without any problem. Why can't the line carry 600 MW at all?
 - **A week without wind, step 2:** our model gives 15 GWh, and the weather institute 17. Is that good enough?
 - **Every car charges at six, step 2:** you decide when people come home. What if you are wrong?
 
@@ -129,4 +135,4 @@ Energy is about money too. In your class, there may be a family that can't pay f
 
 The complete programs are on the branch `solutions`: [see the solutions](https://github.com/jquanta/jquanta-energy/tree/solutions/exercises/src/main/java/jquanta/energy/exercises), in a folder for each level, [see their tests](https://github.com/jquanta/jquanta-energy/tree/solutions/exercises/src/test/java/jquanta/energy/exercises), or [download everything](https://github.com/jquanta/jquanta-energy/archive/refs/heads/solutions.zip) to run them yourself.
 
-**Tests for students:** every exercise comes with tests for the methods that students fill in. They switch them on themselves.
+**Tests for students:** an exercise with methods to fill in comes with tests for them, and students switch them on themselves. Why so many volts? starts with an empty file, so there, the answers are on the page.

@@ -8,12 +8,13 @@
 | [When do you charge the car?](exercises/docs/level-1/2_charge_the_car/charge_the_car.md) | 1 | On 1 May 2026, you got money for using electricity. How much does waiting for the right hour save in a year? |
 | [How do you store the wind?](exercises/docs/level-2/1_store_the_wind/store_the_wind.md) | 2 | Lift water, fill batteries, or make hydrogen. How big does each of them have to be, and how much do you lose? |
 | [Where does the wind farm go?](exercises/docs/level-2/2_where_does_the_wind_farm_go/where_does_the_wind_farm_go.md) | 2 | Far out on the North Sea, the wind is stronger. But the water is deeper, and the cable gets longer. Which place is the best? |
+| [Why so many volts?](exercises/docs/level-2/3_why_so_many_volts/why_so_many_volts.md) | 2 | A socket gives 230 volts. Why does a big power line need 380,000? |
 | [A week without wind](exercises/docs/level-3/1_week_without_wind/week_without_wind.md) | 3 | In November 2024, the wind nearly stopped. Where did the electricity come from, and what would help the next time? |
 | [Every car charges at six](exercises/docs/level-3/2_every_car_at_six/every_car_at_six.md) | 3 | Everybody comes home and plugs in the car. How many electric cars can one street have? |
 
 - **Start:** open `exercises/src/main/java/jquanta/energy/exercises/level1/HeatPumpOrGas.java` and run it. You need Java 25 or newer.
 - **To check that everything works:** `./mvnw test` in a terminal, or `.\mvnw test` on Windows. You need only Java: it gets Maven for you.
-- **Library:** the folder `lib` knows the prices of energy, the weather of cities and of the sea, wind turbines, and the cables on the bottom of the North Sea. [JQuanta Common](https://github.com/jquanta/jquanta-common) does the math on a round Earth, and draws the maps and the charts.
+- **Library:** the folder `lib` knows the prices of energy, the weather of cities and of the sea, wind turbines, and the cables on the bottom of the North Sea. [JQuanta Common](https://github.com/jquanta/jquanta-common) does the math on a round Earth, and draws the maps and the charts. One exercise also uses the formulas for electricity of [JQuanta Physics](https://github.com/jquanta/jquanta-physics).
 - **Pages:** the [homepage](https://jquanta.dev/energy/) is `index.html`. There is also a page [for teachers](docs/for_teachers.md).
 - **After changing the text:** `sh exercises/docs/make-html.sh` makes the pages again.
 

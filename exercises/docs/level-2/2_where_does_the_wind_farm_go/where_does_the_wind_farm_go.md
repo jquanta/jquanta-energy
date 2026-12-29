@@ -263,4 +263,4 @@ Finished, or really stuck? There is a solution as well. Ask your parent or teach
 - **The birds:** the [start-stop procedure](https://www.noordzeeloket.nl/en/functions-use/offshore-wind-energy/start-stop/movie-start-stop/shutting-down-offshore-wind-turbines-during-peak) of the Dutch government.
 - **The land on the map:** made with [Natural Earth](https://www.naturalearthdata.com), free for everybody.
 
-**Next:** [A week without wind](../../level-3/1_week_without_wind/week_without_wind.md), about the week in which all of this hardly turned.
+**Next:** [Why so many volts?](../3_why_so_many_volts/why_so_many_volts.md), about the long way from the wind farm to the city, and what gets lost.
