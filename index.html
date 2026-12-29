@@ -105,6 +105,7 @@ Power cannot be converted to Energy</code></pre>
   <ol class="cards">
     <li><a href="exercises/docs/level-2/1_store_the_wind/store_the_wind.html"><img src="exercises/docs/level-2/1_store_the_wind/four_stores.svg" alt=""><h3>1. How do you store the wind?</h3></a><p>Lift water, fill batteries or make hydrogen. How big does it have to be?</p><p class="about">About energy that you keep, and what gets lost</p></li>
     <li><a href="exercises/docs/level-2/2_where_does_the_wind_farm_go/where_does_the_wind_farm_go.html"><img src="exercises/docs/level-2/2_where_does_the_wind_farm_go/two_places.svg" alt=""><h3>2. Where does the wind farm go?</h3></a><p>Far out, the wind is stronger, but the cable gets longer. Which square of the North Sea is the best?</p><p class="about">About the power of the wind, and the price of electricity</p></li>
+    <li><a href="exercises/docs/level-2/3_why_so_many_volts/why_so_many_volts.html"><img src="exercises/docs/level-2/3_why_so_many_volts/power_on_the_way.svg" alt=""><h3>3. Why so many volts?</h3></a><p>A socket gives 230 volts. Why does a big power line need 380,000?</p><p class="about">About current, heat, and a chart that explains it</p></li>
   </ol>
   </section>
 
@@ -166,7 +167,7 @@ Energy energy = turbine.power(wind).multiply(day);</code></pre>
   </div>
 
   <h2 id="architecture">The architecture</h2>
-  <p class="text">There are layers. Your program asks a question, and the library reads the data and knows the prices, the wind and the cables. JQuanta Common knows the round Earth, and draws the maps and the charts. A layer never uses the ones above it.</p>
+  <p class="text">There are layers. Your program asks a question, and the library reads the data and knows the prices, the wind and the cables. JQuanta Common knows the round Earth, and draws the maps and the charts. One exercise also uses the formulas for electricity of <a href="https://jquanta.dev/physics/">JQuanta Physics</a>. A layer never uses the ones above it.</p>
   <p class="text">Energy isn’t a science of its own. It needs ideas from physics, chemistry and geography, and puts them to work. <a href="https://jquanta.dev/docs/architecture.html">Read more about the architecture</a>: the layers, what all subjects share, and how to add your own formula.</p>
 
   <h2 id="lacour">What did Poul la Cour do for energy?</h2>
