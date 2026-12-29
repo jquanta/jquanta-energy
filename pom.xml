@@ -19,6 +19,8 @@
         <maven.compiler.release>25</maven.compiler.release>
         <djunits.version>6.1.0</djunits.version>
         <jquanta-common.version>0.6.1</jquanta-common.version>
+        <!-- The formulas of physics, only for the exercises: the library doesn't use them -->
+        <jquanta-physics.version>0.1.0</jquanta-physics.version>
     </properties>
 
     <dependencyManagement>
@@ -32,6 +34,11 @@
                 <groupId>dev.jquanta</groupId>
                 <artifactId>jquanta-common</artifactId>
                 <version>${jquanta-common.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>dev.jquanta</groupId>
+                <artifactId>jquanta-physics</artifactId>
+                <version>${jquanta-physics.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
