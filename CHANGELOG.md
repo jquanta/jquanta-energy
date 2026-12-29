@@ -14,6 +14,7 @@ The first version, with the real weather and the real prices of Europe.
 - [When do you charge the car?](https://jquanta.dev/energy/exercises/docs/level-1/2_charge_the_car/charge_the_car.html): find the cheapest hours of 1 May 2026, when electricity cost less than nothing, and of a whole year.
 - [How do you store the wind?](https://jquanta.dev/energy/exercises/docs/level-2/1_store_the_wind/store_the_wind.html): build a lake, batteries and hydrogen, and draw on a map how much land each of them needs.
 - [Where does the wind farm go?](https://jquanta.dev/energy/exercises/docs/level-2/2_where_does_the_wind_farm_go/where_does_the_wind_farm_go.html): choose the best of 314 squares in the North Sea, with the real wind, the depth and the cable.
+- [Why so many volts?](https://jquanta.dev/energy/exercises/docs/level-2/3_why_so_many_volts/why_so_many_volts.html): send 600 megawatts over 100 kilometers, and find out why more volts lose less heat. It comes from JQuanta Physics.
 - [A week without wind](https://jquanta.dev/energy/exercises/docs/level-3/1_week_without_wind/week_without_wind.html): do the sums for every hour of a dark week in November 2024, and then change the country.
 - [Every car charges at six](https://jquanta.dev/energy/exercises/docs/level-3/2_every_car_at_six/every_car_at_six.html): fill a street with electric cars until it goes wrong, and save it with a better program.
 
