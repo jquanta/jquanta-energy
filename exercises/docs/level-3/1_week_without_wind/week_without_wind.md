@@ -11,7 +11,7 @@ You have the real weather of that week, for every hour, from the Netherlands to 
 - **Level:** 3, from about 17 years old
 - **Energy:** supply and demand in every hour, cables between countries, and storage
 - **Java:** a simulation that remembers something, and methods as arguments
-- **You get:** the wind, the sun and the prices of 168 hours, six cables on the bottom of the North Sea, and the code for the map
+- **You get:** [the wind, the sun](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/resources/data/europe/era5/week_2024_11.csv) and [the prices](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/resources/data/europe/ember/week_2024_11.csv) of 168 hours, six cables on the bottom of the North Sea, and the code for the map
 
 Guess first: with **five times** as many turbines and solar panels, would the Netherlands have enough in that week?
 

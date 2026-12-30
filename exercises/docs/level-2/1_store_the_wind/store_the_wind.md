@@ -106,7 +106,7 @@ Open `Hydrogen.java`, and finish `comesBack`, `mass` and `area`. The tanks are 1
 
 ## Step 5: one list with everything
 
-A lake, a battery and a tank are very different things. But you can ask all of them the same questions: how big are you, and how much comes back? That is what an **interface** is for. Open `Storage.java`: everything that is a `Storage` can answer these questions. So they fit in one list, `ALL`, and one loop can compare them.
+A lake, a battery and a tank are very different things. But you can ask all of them the same questions: how big are you, and how much comes back? That is what an **interface** is for. Open [`Storage.java`](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/java/jquanta/energy/exercises/level2/Storage.java): everything that is a `Storage` can answer these questions. So they fit in one list, `ALL`, and one loop can compare them.
 
 Finish the method `print`. How much electricity do you have to put in, to get 1 GWh back?
 

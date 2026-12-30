@@ -177,8 +177,9 @@ billions.</p>
 price of electricity</li>
 <li><strong>Java:</strong> a <code>Map</code> from wind to hours,
 sorting by your own rule, and maps in colors</li>
-<li><strong>You get:</strong> the wind and the depth of the whole North
-Sea, a real design of a turbine, and the code for the map</li>
+<li><strong>You get:</strong> <a href="https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/resources/data/europe/era5/north_sea_2025.csv">the
+wind and the depth of the whole North Sea</a>, a real design of a
+turbine, and the code for the map</li>
 </ul>
 <p>Guess first: the wind in the far north is 17% stronger than near the
 Dutch coast. Is that enough to pay for a longer cable?</p>
@@ -193,8 +194,8 @@ megawatts</strong>, at 10.6 meters per second. When the wind is
 stronger, it doesn&#39;t give more. With less than 3 m/s, it stands still.
 In a heavy storm, above 25 m/s, it stops to stay safe.</p>
 <p>The library knows this already: <code>TURBINE.power(wind)</code>
-gives you the power in any wind. Look at <code>WindTurbine</code> if you
-want to see how.</p>
+gives you the power in any wind. Look at <a href="https://github.com/jquanta/jquanta-energy/blob/master/lib/src/main/java/jquanta/energy/grid/WindTurbine.java"><code>WindTurbine</code></a>
+if you want to see how.</p>
 <h2 id="step-1-a-map-of-the-wind">Step 1: a map of the wind</h2>
 <p>Open
 <code>exercises/src/main/java/jquanta/energy/exercises/level2/WhereDoesTheWindFarmGo.java</code>.
@@ -301,8 +302,9 @@ turbine:</p>
 <p>In deep water, the steel pole under the turbine has to be longer, but
 also much thicker.</p>
 <ol type="1">
-<li>Finish the method <code>cable</code>. <code>COAST</code> has 14
-places where a cable can come on land. Which one is the closest?</li>
+<li>Finish the method <code>cable</code>. <a href="https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/java/jquanta/energy/exercises/level2/WhereDoesTheWindFarmGo.java#L46-L53"><code>COAST</code></a>
+has 14 places where a cable can come on land. Which one is the
+closest?</li>
 <li>Finish the method <code>cost</code>. What does one turbine cost in
 both squares?</li>
 </ol>

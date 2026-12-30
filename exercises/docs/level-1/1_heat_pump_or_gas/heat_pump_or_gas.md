@@ -11,7 +11,7 @@ People argue a lot about heat pumps. "It's too cold here." "Electricity is far t
 - **Level:** 1, from about 13 years old
 - **Energy:** how a house loses heat, and what a boiler and a heat pump do about it
 - **Java:** your own methods, a `for` loop, units and a chart
-- **You get:** the temperature of every day of 2025 in 24 cities, and the prices of gas and electricity in 10 countries
+- **You get:** [the temperature of every day of 2025 in 24 cities](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/resources/data/europe/era5/cities_2025.csv), and the prices of gas and electricity in 10 countries
 
 Guess first: for the same warm house in Amsterdam, how much does a heat pump cost in a year? Half as much as gas, just as much, or twice as much?
 

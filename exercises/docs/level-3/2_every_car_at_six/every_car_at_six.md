@@ -11,7 +11,7 @@ In this exercise you take 300 real houses in the neighborhood Nieuwland in Amers
 - **Level:** 3, from about 17 years old
 - **Energy:** power against energy, the peak, and smart charging
 - **Java:** a simulation with chance, an interface for a plan, and a greedy algorithm
-- **You get:** the outlines of 300 houses, what homes use in every quarter of an hour, and the code for the map and the random cars
+- **You get:** the outlines of 300 houses, [what homes use in every quarter of an hour](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/resources/data/germany/bdew/household_day.csv), and the code for the map and the random cars
 
 Guess first: with how many cars does it go wrong? 20, 50, 150, or 300?
 
@@ -92,7 +92,7 @@ for (Car car : cars) {
 One evening says little. Maybe everybody was late by chance. So try **500 evenings**, each with other cars, and count how often it goes wrong.
 
 1. Finish the method `tooMuch`.
-2. Finish the method `chance`. It gets a `Charging`: that is an interface for a plan. Your method `atOnce` fits it, so you can write `chance(50, EveryCarAtSix::atOnce)`.
+2. Finish the method `chance`. It gets a [`Charging`](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/java/jquanta/energy/exercises/level3/Charging.java): that is an interface for a plan. Your method `atOnce` fits it, so you can write `chance(50, EveryCarAtSix::atOnce)`.
 3. What is the chance with 25, 50, 60, 75 and 100 cars?
 
 <details>
