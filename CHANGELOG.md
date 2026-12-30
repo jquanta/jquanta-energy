@@ -34,3 +34,7 @@ The first version, with the real weather and the real prices of Europe.
 - `WindTurbine` tells how much power you get from the wind.
 - `Interconnector` is a cable between two countries. Six of them in the North Sea are ready.
 - `House` is a real house on the map.
+
+### Uses
+
+- Java 25, DJUnits 6.1.0, JQuanta Common 0.7.0 for the charts and maps, and JQuanta Physics 0.2.0.
