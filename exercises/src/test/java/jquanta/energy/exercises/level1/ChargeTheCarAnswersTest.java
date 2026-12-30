@@ -106,4 +106,28 @@ public class ChargeTheCarAnswersTest {
         assertEquals("€6.76", high.cost(ten).minus(low.cost(ten)).toString());
         assertEquals("€6.59", high.cost(ten.scaleBy(0.9)).minus(low.cost(ten)).toString());
     }
+
+    @Test
+    public void testYourOwnCountry() {
+        checkBest("Hungary", 11, "-€20.27");
+        checkBest("Slovakia", 11, "-€18.32");
+        checkBest("Czechia", 11, "-€17.96");
+        checkBest("France", 11, "-€17.54");
+        checkBest("Germany", 11, "-€14.05");
+        checkBest("Spain", 12, "-€0.11");
+        checkBest("Norway", 10, "€1.70");
+        checkBest("United Kingdom", 0, "€5.49");
+        List<Double> costs = MAY.countries().stream().map(MAY::prices)
+                .map(day -> cost(day, bestStart(day, 5), 5).amount()).toList();
+        assertEquals(26, costs.size());
+        assertEquals(3, costs.stream().filter(cost -> cost < cost(DAY, 11, 5).amount()).count(), "better than the Netherlands");
+        assertEquals(16, costs.stream().filter(cost -> cost < 0).count(), "you get money");
+        assertEquals(5.49, costs.stream().max(Double::compare).orElseThrow(), 0.005);
+    }
+
+    private static void checkBest(String country, int start, String cost) {
+        List<HourPrice> day = MAY.prices(country);
+        assertEquals(start, bestStart(day, 5), country);
+        assertEquals(cost, cost(day, start, 5).toString(), country);
+    }
 }

@@ -83,6 +83,13 @@ public class StoreTheWindAnswersTest {
         assertEquals(62, FLAT_LAND.area(lievense).si / 1e6, 0.5);
         assertEquals(33_334, Math.ceil(GIGAWATT_HOUR.divide(new Energy(30, Energy.Unit.kWh)).si));
         assertEquals(9.5, 35_000 * 9.81 * 100 / 3.6e6, 0.05);
+        assertEquals(1.4, 9.54 / (2500.0 / 365), 0.05);
         assertEquals(36, new Energy(87, Energy.Unit.TWh).divide(DARK_WEEK).si, 0.5);
+    }
+
+    @Test
+    public void testWhatDoesItCost() {
+        assertEquals(109e6, dollarsForBatteries(GIGAWATT_HOUR), 1);
+        assertEquals(261, dollarsForBatteries(DARK_WEEK) / 1e9, 0.5);
     }
 }

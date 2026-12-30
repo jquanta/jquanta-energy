@@ -56,6 +56,7 @@ public class WhySoManyVoltsTest {
 
     @Test
     public void testExtraChallenges() {
+        assertEquals(554, current(SOCKET).divide(bundleMaximum()).si, 0.5);
         assertEquals(1.5, current(SOCKET).getInUnit(ElectricCurrent.Unit.kA) / 1000, 0.05);
         Energy saved = jquanta.physics.electricity.Electricity.energyUsed(
                 heatLost(kilovolts(150)).subtract(heatLost(kilovolts(380))), new Duration(365, Duration.Unit.day));

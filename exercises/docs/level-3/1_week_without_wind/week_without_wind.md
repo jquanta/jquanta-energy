@@ -4,7 +4,7 @@
 
 ![A gray evening. Wind turbines stand still in the fog, and solar panels get no sun. In all houses, the lights are on](gray_week.svg)
 
-There is a German word for it that the whole world of energy knows: *Dunkelflaute*, a dark calm. It doesn't happen often. But the lights have to stay on in that week too. It's the hardest question about wind and sun, and the one that people shout about the most.
+There is a German word for it that everybody who works with energy knows: *Dunkelflaute*, a dark calm. It doesn't happen often. But the lights have to stay on in that week too. It's the hardest question about wind and sun, and people argue a lot about it.
 
 You have the real weather of that week, for every hour, from the Netherlands to Norway. You also have the real prices. So you can find out what happened, and then change the country.
 
@@ -13,15 +13,15 @@ You have the real weather of that week, for every hour, from the Netherlands to 
 - **Java:** a simulation that remembers something, and methods as arguments
 - **You get:** [the wind, the sun](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/resources/data/europe/era5/week_2024_11.csv) and [the prices](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/resources/data/europe/ember/week_2024_11.csv) of 168 hours, six cables on the bottom of the North Sea, and the code for the map
 
-Guess first: with **five times** as many turbines and solar panels, would the Netherlands have enough in that week?
-
 ## The science: power in every hour
 
 A country doesn't need an amount of electricity in a year. It needs enough **power in every hour**. So you do the sums for each hour:
 
 > gap = what we use − wind − sun − nuclear − what comes in through the cables
 
-What is left, the **gap**, has to come from power stations that you can switch on: in the Netherlands, they burn mostly gas. If the gap is below zero, there is too much electricity.
+The **gap** is what is still missing. It has to come from power stations that you can switch on. In the Netherlands, they burn mostly gas. If the gap is below zero, there is too much electricity.
+
+**Guess first:** in that week, power stations had to make most of the electricity. With **five times** as many turbines and solar panels, how much of that work would be left for them? **Nothing**, **about a tenth**, or **more than half**?
 
 ## Step 1: wind and sun
 
@@ -165,7 +165,9 @@ Now you build the country of the future. The weather stays the same.
 | 5 times | 1,060 GWh | 15.3 GW |
 | 10 times | 596 GWh | 15.3 GW |
 
-Look at the last column. It hardly changes! Ten times nothing is still nothing. So you save a lot of gas, but on a windless evening, you still need nearly all of the power stations, or something else that can do their work.
+With 5 times as much, 1,060 of the 1,976 GWh are still missing: **more than half**.
+
+And look at the last column. It hardly changes! Ten times nothing is still nothing. So you save a lot of gas. But on a windless evening, you still need nearly all of the power stations, or something else that can do their work.
 
 </details>
 
@@ -204,7 +206,7 @@ A gap below zero makes `after` larger. So the same line also charges the batteri
 | 5 times | 1,060 | 997 | 663 | **0** |
 | 10 times | 596 | 524 | 231 | **0** |
 
-Today, batteries hardly help in a week like this, because there is nothing to put in them. They only give back what was in them at the start. With 5 times as much wind and sun, 100 GWh saves much more than 100 GWh, because they are filled again and again.
+Today, batteries hardly help in a week like this, because there is nothing to put in them. They only give back what was in them at the start. With 5 times as much wind and sun, batteries of 100 GWh save nearly 400 GWh, because they are filled again and again.
 
 And 1,000 GWh? That's 256,000 steel boxes, as you saw in [How do you store the wind?](../../level-2/1_store_the_wind/store_the_wind.md). So for a week like this, countries think of hydrogen, of cables to the mountains, of factories that use less for a few days, and of power stations that stand still for most of the year.
 
@@ -212,35 +214,95 @@ And 1,000 GWh? That's 256,000 steel boxes, as you saw in [How do you store the w
 
 ## What it means for people
 
-The lights stayed on in that week. But for one hour, electricity cost six times as much as in the night before. A family with a fixed contract didn't notice. A factory that needs a lot of electricity had to stop, or lose money.
+The lights stayed on in that week. But for one hour, electricity cost six times as much as in the night before. A family with a fixed contract didn't notice. But a factory that buys its electricity for every hour had to choose: pay that price, or stop its machines for a while.
 
-In Norway, people looked at the same map as you, and many of them got angry. When the cables are full, their own electricity gets more expensive too, because of a calm in another country. In December 2024, their government said that it didn't want to replace two old cables to Denmark. Helping each other works only if both sides find it fair.
+In Norway, people looked at the same map as you, and many of them got angry. When the cables are full, their own electricity gets more expensive too, because of a calm in another country. Two old cables to Denmark have to be replaced soon, or stopped. In December 2024, the largest party in the government said that it didn't want new ones. Helping each other works only if both sides find it fair.
 
-So "just build more windmills" is too simple, and so is "wind doesn't work". With five times as much, you'd need much less gas, also in this terrible week. And for the last bit, you have to choose: who stands ready for a week that comes only once in a few years, and who pays for that?
+So "just build more windmills" is too simple, and so is "wind doesn't work". With five times as much, you'd need only about half of the gas, also in this terrible week. And for the last bit, you have to choose: who stands ready for a week that hardly ever comes, and who pays for that?
 
 ## How sure is this?
 
+- **Exact:** the sums, for all 168 hours.
 - **From real sources:** the wind and the sun of every hour, the prices, the cables, the turbines and the solar panels, and how much the country used in that month.
 - **Our choice:** how the use changes during the day. We know the total of the month, and drew a normal day ourselves: low at night, high at six. The real line is a bit different every day.
-- **Fitted:** `LEFT` is 0.73, because then the wind of all of November 2024 is just as much as in reality.
-- **Check:** for wind and sun on Wednesday we get 15 GWh, and KNMI 17.
-- **Left out:**
-  - **The cables over land** to Germany and Belgium. They are much larger than those in the sea. But on that Wednesday, those countries had no wind either.
-  - **Half-full cables.** In our model, a cable is always full. If the prices are nearly the same, as in Denmark, it's really only partly used.
-  - **One price for all of Norway.** The south, where the cables start, was more expensive than the average that we have.
-  - **What the batteries lose**, and how fast they can go.
-  - **More use.** With heat pumps and electric cars, a country will use more electricity than in 2024.
+- **Made to fit:** `LEFT` is 0.73, because then the wind of all of November 2024 is just as much as in reality.
+
+**Left out:**
+
+- **The cables over land** to Germany and Belgium. They are much larger than those in the sea. But on that Wednesday, there was hardly any wind in Germany either.
+- **Half-full cables.** In our model, a cable is always full. If the prices are nearly the same, as in Denmark, it's really only partly used.
+- **One price for all of Norway.** The south, where the cables start, was more expensive than the average that we have.
+- **What the batteries lose**, and how fast they can go.
+- **More use.** With heat pumps and electric cars, a country will use more electricity than in 2024.
+
+We can check one day: for the wind and the sun on Wednesday, we get 15 GWh, and the weather institute KNMI found 17. So a single number can easily be a tenth wrong. But "more than half" and "hardly changes" stay true.
 
 ## Extra challenges
 
-- **Only more wind.** Which one helps more in this week: 5 times the wind, or 5 times the sun? Give `gap` two numbers instead of one.
-- **A bigger cable.** What if NorNed were ten times as large? How much gas would that save?
-- **Everybody a bit less.** On cold evenings, some companies get money if they use less. How much smaller is the largest gap if everybody uses 5% less from 17:00 to 20:00?
-- **A clever battery.** Our battery starts to work as soon as there is a gap. Make one that keeps its electricity for the worst hours. How much lower can you make the largest gap, with 10 GWh?
+**Only more wind.** Which one helps more in this week: 5 times the wind, or 5 times the sun? Give `gap` two numbers instead of one.
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-energy#for-parents-and-teachers).
+<details>
+<summary>The answer</summary>
 
-## Where the numbers come from
+| | Missing in the week | Largest gap in one hour |
+|---|---|---|
+| as in 2024 | 1,976 GWh | 16.5 GW |
+| 5 times the sun | 1,504 GWh | 16.5 GW |
+| 5 times the wind | 1,435 GWh | 15.3 GW |
+| 5 times both | 1,060 GWh | 15.3 GW |
+
+**The wind** helps a bit more, even in a week without wind. The sun does nothing for the largest gap: at 18:00 in November, it's dark.
+
+</details>
+
+**A bigger cable.** What if NorNed were ten times as large? How much would the power stations have to make then?
+
+<details>
+<summary>The answer</summary>
+
+**962 GWh** instead of 1,976: about half. One very thick cable to Norway helps more in this week than 5 times as much wind and sun.
+
+But in our model, the price in Norway stays the same. In reality, it would go up, and people there wouldn't like that.
+
+</details>
+
+**Everybody a bit less.** On cold evenings, some companies get money if they use less. How much smaller is the largest gap if everybody uses 5% less from 17:00 to 20:00?
+
+<details>
+<summary>The answer</summary>
+
+**15.6 GW** instead of 16.5. That's about two large power stations that you don't have to build, for three hours of patience.
+
+</details>
+
+**A clever battery.** Our battery starts to work as soon as there is a gap. Make one that keeps its electricity for the worst hours. How much lower can you make the largest gap, with 10 GWh?
+
+<details>
+<summary>Hint</summary>
+
+Choose a limit, such as 15 GW. The power stations never give more than that. If the gap is larger, the battery gives the rest. If the gap is smaller, the power stations use what they have left to fill the battery again.
+
+Is the battery never empty? Then try a lower limit.
+
+</details>
+
+<details>
+<summary>The answer</summary>
+
+| Batteries | Largest gap, as in 2024 | With 5 times as much wind and sun |
+|---|---|---|
+| None | 16.5 GW | 15.3 GW |
+| 1 GWh | 15.5 GW | 14.8 GW |
+| **10 GWh** | **13.7 GW** | **12.3 GW** |
+| 50 GWh | 11.7 GW | 9.4 GW |
+
+In step 6, 10 GWh of batteries did almost nothing. Now the same batteries do the work of nearly **3 GW** of power stations. The batteries are the same. Only the program is better.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The wind and the sun:** ERA5 of the [Copernicus Climate Change Service](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels), of the European Union.
 - **The prices:** the [hourly prices of Ember](https://ember-energy.org/data/european-wholesale-electricity-price-data). What the Netherlands used and made in November 2024: [Ember, for every month](https://ember-energy.org/data/monthly-electricity-data/).

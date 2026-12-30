@@ -1,25 +1,25 @@
 # Every car charges at six
 
-**There is plenty of electricity in the country, and still the lights in your street can go out. How many electric cars can one street have, if all of them start to charge when their owners come home?**
+**There can be plenty of electricity in the country, and still the lights in your street go out. How many electric cars can one street have, if all of them start to charge when their owners come home?**
 
 ![Houses in the evening, each with an electric car that is charging. All cables come together in one small transformer, that turns red](transformer.svg)
 
-Somewhere near your home is a small gray or green building without windows. You walk past it every day. Inside is a **transformer**: it takes the high voltage of the big cables, and makes the 230 volts for your street out of it. Behind it are about 300 homes. When your grandparents used them, nobody thought of electric cars.
+Somewhere near your home, there is probably a small building or a metal box without windows. You may walk past it every day. Inside is a **transformer**. It takes the high voltage of the big cables, and makes the 230 volts for your street out of it. Our transformer has 300 homes behind it. When it was built, nobody thought of electric cars.
 
-In this exercise you take 300 real houses in the neighborhood Nieuwland in Amersfoort, in the middle of the Netherlands. You give them cars, and look when it goes wrong. Then you save the street without a new cable: only with a better program.
+In this exercise you take 300 real houses in the neighborhood Nieuwland in Amersfoort, in the middle of the Netherlands. You give them cars, and find out when it goes wrong. Then you save the street without a new cable: only with a better program.
 
 - **Level:** 3, from about 17 years old
 - **Energy:** power against energy, the peak, and smart charging
 - **Java:** a simulation with chance, an interface for a plan, and a greedy algorithm
 - **You get:** the outlines of 300 houses, [what homes use in every quarter of an hour](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/resources/data/germany/bdew/household_day.csv), and the code for the map and the random cars
 
-Guess first: with how many cars does it go wrong? 20, 50, 150, or 300?
-
 ## The science: the peak decides
 
 A car needs **7 kWh** for a normal day of 37 kilometers. That's less than a whole home uses on a winter day, without the car. For the country, it's no problem at all. But a charger has a power of **11 kW**, as much as fifteen homes together on a busy evening. For the cables, it's not the energy that counts, but the **largest power at one moment**.
 
 Our transformer can carry **400 kW**. If it has to carry more, it gets too hot. After a while, a fuse stops it, and then the whole street is dark.
+
+**Guess first:** it goes wrong if the street needs more power than the transformer can carry. How many cars does it take before that happens on at least one evening in ten? **20**, **50**, **150**, or **300**?
 
 ## Step 1: the homes
 
@@ -83,7 +83,7 @@ for (Car car : cars) {
 <details>
 <summary>The answer</summary>
 
-2. **554 kW** at 18:15. That's much more than the 400 kW that the transformer can carry, and only one in three homes has an electric car. At that moment, 36 cars are charging.
+2. **554 kW** at 18:15. That's much more than the 400 kW that the transformer can carry. And only one in three homes has an electric car. At that moment, 36 cars are charging.
 
 </details>
 
@@ -113,7 +113,7 @@ Make **one** `Random` before the loop, and use it for all evenings. If you make 
 | 75 | 98.6% |
 | 100 | 100.0% |
 
-It goes quickly from "never" to "always". With 50 cars, that's one in six homes, the street is dark about twice a week.
+So the answer is **50** cars: only one in six homes. On about one evening in four, that's already too much. And it goes quickly from "never" to "always".
 
 </details>
 
@@ -154,7 +154,7 @@ Then fill the first ones, until the car has enough. Add every car to `street` be
 1. With 100 cars: **225 kW**, exactly as much as without any car. All of them fit in the quiet hours of the night. With 300 cars: **288 kW**.
 2. **0%.**
 
-From 50 cars to at least 300, with the same cables. Nobody notices anything: in the morning, every car is full.
+From 50 cars to at least 300, with the same cables. Nobody notices anything: at 7:00, every car is full.
 
 </details>
 
@@ -179,7 +179,7 @@ So there are three ways: dig up the street, buy a battery, or let the cars wait.
 
 ## Step 6: a sunny holiday
 
-Now the other way around. It's 1 May 2025, a holiday with a lot of sun. Every home has 10 solar panels, that give 4 kW in full sun. But hardly anybody is using much.
+Now the other way around. It's 1 May 2025, a holiday with a lot of sun. Every home has 10 solar panels, that give 4 kW in full sun. But the homes use very little.
 
 `sunnyDay()` is ready for you: the power of the street in every hour. Below zero, the electricity flows **back** into the grid. Is that a problem for the transformer? And could the cars help?
 
@@ -194,43 +194,90 @@ The cars could help: with 19 cars charging at that hour, it fits again. But then
 
 ## What it means for people
 
-In the Netherlands, this isn't about the future. In many places, the grid is full. In the middle of the country, there has been no room for new connections since July 2026. A school or a shop that wants one goes on a waiting list. Thicker cables are coming, but there aren't enough people to dig them in.
+In the Netherlands, this isn't about the future. In many places, the grid is full. In and around Utrecht, in the middle of the country, there has been no room for new or heavier connections since July 2026. If you want one, you go on a waiting list. Thicker cables are coming, but that takes years.
 
 Smart charging sounds perfect. But who decides? With our program, somebody else chooses when your car charges. What if you have to go to the hospital at night, and the battery is empty? A good plan always leaves something in it, or has a button "now!". And who may press that button: everybody, or only the one who pays more?
 
-It's also about sharing. The first ten cars in the street have no problem at all. The fiftieth one gets the blame, but every car takes the same part.
+It's also about sharing. The first ten cars in the street are no problem at all. The fiftieth one gets the blame, but every car takes just as much.
 
 ## How sure is this?
 
-- **From real sources:** the 400 kW, the 300 homes, the 225 kW and the 7 kWh. They come from an example of Stedin, a Dutch grid company. It also finds room for 16 chargers.
-- **The shape of the day** comes from the BDEW, a German organization: how much an average home uses in every quarter. We made the highest quarter 750 watts for each home, so that it fits with Stedin.
-- **The houses are real, the cars are not.** The program puts them at random homes. We don't know who has a car there, and we don't know where the transformer is.
-- **Our choice:** when the cars come home, and the 4 kW of solar panels.
-- **Left out:**
-  - **A transformer can take a bit too much for a short time**, above all when it's cold. So "too much" doesn't mean a dark street right away.
-  - **The cables in the street** can be too thin, even if the transformer isn't full.
-  - **Not every car charges every day.** That makes it better. On the other hand, some come home empty after a long trip.
+- **Exact:** the sums, for every quarter of an hour.
+- **From real sources:** the 400 kW, the 300 homes, the 225 kW and the 7 kWh. They come from an example of Stedin, a Dutch grid company. It also finds room for 16 chargers. The shape of the day comes from the BDEW, a German organization: how much an average home uses in every quarter. We made the highest quarter 750 watts for each home, so that it fits with Stedin.
+- **By chance:** which homes have a car, and when it comes home. The houses are real, the cars are not. We don't know who has a car there, and we don't know where the transformer is.
+- **Our choice:** that most cars come home around 18:00, and the 4 kW of solar panels.
+
+**Left out:**
+
+- **A transformer can take a bit too much for a short time**, above all when it's cold. So "too much" doesn't mean a dark street right away.
+- **The cables in the street** can be too thin, even if the transformer isn't full.
+- **Not every car charges every day.** That makes it better. On the other hand, some come home empty after a long trip.
+
+So for a real street, the number can be 40 or 80 instead of 50. But the two plans are so far apart that smart charging wins in every street like this one.
 
 ## Extra challenges
 
-- **Heat pumps.** On the coldest day in [Heat pump or gas boiler?](../../level-1/1_heat_pump_or_gas/heat_pump_or_gas.md), a heat pump uses 1.31 kW all day. What if all 300 homes have one? Is there still room for cars?
-- **How many cars at most?** With `smart`, how many cars can the street have, if a home may have more than one?
-- **Everybody at cheap hours.** Make a third `Charging`: every car starts at 2:00, because electricity is cheap then. What happens? This is a real problem!
-- **Slow chargers.** What if a charger has only 3.7 kW? Is that better for the street, without any plan?
-- **A fair plan.** In `smart`, the first car gets the best quarters. Does that matter to anybody? Think of a plan where it does.
+**Heat pumps.** On the coldest day in [Heat pump or gas boiler?](../../level-1/1_heat_pump_or_gas/heat_pump_or_gas.md), a heat pump uses 1.31 kW all day. What if all 300 homes have one? Is there still room for cars?
 
 <details>
-<summary>Some answers</summary>
+<summary>The answer</summary>
 
-- **Heat pumps:** 618 kW, without a single car. So with heat pumps, the street does need something bigger, or homes that lose less heat.
-- **How many cars at most?** About 540 with our program. Stedin calculates it in another way, and finds 943.
-- **Everybody at cheap hours:** all cars start in the same quarter. With 100 cars, that's 1,100 kW for the cars alone. A plan that is good for one car can be terrible for all of them together.
+**No.** The street needs **618 kW**, without a single car. So with heat pumps, the street does need something bigger, or homes that lose less heat.
 
 </details>
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-energy#for-parents-and-teachers).
+**How many cars at most?** With `smart`, how many cars can the street have, if a home may have more than one?
 
-## Where the numbers come from
+<details>
+<summary>The answer</summary>
+
+About **540** with our program. Stedin calculates it in another way, and finds 943.
+
+</details>
+
+**Everybody at cheap hours.** Make a third `Charging`: every car starts at 2:00, because electricity is cheap then. What happens with 100 cars?
+
+<details>
+<summary>The answer</summary>
+
+The street needs **1,179 kW** at 2:00. That's more than twice as much as when everybody starts at once, at home, because now all 100 cars start in the same quarter.
+
+This is a real problem. A plan that is good for one car can be terrible for all of them together.
+
+</details>
+
+**Slow chargers.** What if a charger has only 3.7 kW? Is that better for the street, without any plan?
+
+<details>
+<summary>The answer</summary>
+
+A bit. Every car takes less power, but it charges about three times as long. So more cars charge at the same time.
+
+| Cars | Too much with 11 kW | Too much with 3.7 kW |
+|---|---|---|
+| 50 | 24.4% | 0.0% |
+| 60 | 64.8% | 1.2% |
+| 75 | 98.6% | 79.4% |
+| 100 | 100.0% | 100.0% |
+
+With 100 cars, the busiest quarter is **472 kW** instead of 554. So slow chargers help a street with 60 cars, but not one with 100. A better plan helps much more than a slower charger.
+
+</details>
+
+**A fair plan.** At 7:00, every smart car is full. But what if you suddenly have to leave at 4:00 at night? How many of the 100 smart cars are full then? And can you think of a plan that is better for those people?
+
+<details>
+<summary>The answer</summary>
+
+At 4:00, only **27** of the 100 cars are full. The other 73 are still waiting for a quiet quarter, or are half done.
+
+One idea: everybody tells the program when they want to leave. The cars that leave first may choose first. Another idea: every car first charges a small part at once, such as 2 kWh for 10 kilometers, and the rest at night. Both ideas cost a bit of the quiet hours. So try them, and look at the busiest quarter.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The transformer, the homes and the cars:** [Stedin about smart charging](https://www.stedin.net/-/media/project/online/files/duurzaamheid-en-innovatie/position-paper-slim-laden.pdf) (in Dutch).
 - **What a home uses:** the profile H25 of the BDEW, from the free program [demandlib](https://github.com/oemof/demandlib).

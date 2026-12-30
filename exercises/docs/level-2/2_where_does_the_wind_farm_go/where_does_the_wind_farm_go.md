@@ -13,15 +13,20 @@ You will build a wind farm of **1 gigawatt** there: 67 turbines, each higher tha
 - **Java:** a `Map` from wind to hours, sorting by your own rule, and maps in colors
 - **You get:** [the wind and the depth of the whole North Sea](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/resources/data/europe/era5/north_sea_2025.csv), a real design of a turbine, and the code for the map
 
-Guess first: the wind in the far north is 17% stronger than near the Dutch coast. Is that enough to pay for a longer cable?
-
 ## The science: twice the wind, eight times the power
 
-Wind is air that moves. If the wind blows twice as fast, every bit of air has 4 times as much energy. And also, twice as much air comes by in every second. Together that's 2 × 2 × 2 = **8 times** as much power.
+Wind is air that moves. What if it blows twice as fast?
+
+- Every bit of air has 4 times as much energy.
+- In every second, twice as much air comes by.
+
+Together that's 4 × 2 = **8 times** as much power.
 
 But a turbine has a limit. Ours reaches its largest power, **15 megawatts**, at 10.6 meters per second. When the wind is stronger, it doesn't give more. With less than 3 m/s, it stands still. In a heavy storm, above 25 m/s, it stops to stay safe.
 
 The library knows this already: `TURBINE.power(wind)` gives you the power in any wind. Look at [`WindTurbine`](https://github.com/jquanta/jquanta-energy/blob/master/lib/src/main/java/jquanta/energy/grid/WindTurbine.java) if you want to see how.
+
+**Guess first:** in the far north, the wind is 17% stronger than near the Dutch coast. But the cable is much longer, and the sea is much deeper. What does the electricity cost there, compared to the best place? **Less**, **about the same**, or **nearly twice as much**?
 
 ## Step 1: a map of the wind
 
@@ -68,13 +73,13 @@ return new Speed(sum / hours, Speed.Unit.m_s);
 
 ## Step 2: how much electricity in a year?
 
-Now you can't use the average wind. (Why not? Think of the 8 times.) For every wind speed, you need the power of the turbine, times the time that it blew like that.
+Now you can't use the average wind. One hour of strong wind gives much more than two hours of half that wind. So for every wind speed, you need the power of the turbine, times the time that it blew like that.
 
 Turbines in a farm also take wind from each other, and sometimes one is broken. We say that **85%** is left: `LEFT`.
 
 1. Finish the method `energyInYear`.
 2. How much does one turbine make in both squares?
-3. In the middle of the sea, there is 6% more wind. The power grows with 2 × 2 × 2, so do you get 3 × 6% more energy? Or less?
+3. In the middle of the sea, there is 6% more wind. If every hour had 6% more wind, the power of the wind would grow by about 19%. Do you get that much more energy from the turbine? Or less?
 
 <details>
 <summary>Hint</summary>
@@ -102,11 +107,13 @@ Building at sea is expensive. Our price list has three lines, for one turbine:
 
 | | |
 |---|---|
-| The turbine and everything that costs the same everywhere | €15.9 million |
-| For every meter of depth | €165,000 |
-| For every kilometer of cable to the coast | €42,000 |
+| The turbine and everything that costs the same everywhere | €40.5 million |
+| For every meter of depth | €75,000 |
+| For every kilometer of cable to the coast | €76,000 |
 
-In deep water, the steel pole under the turbine has to be longer, but also much thicker.
+The first line also has a part of the transformer in it: a whole building at sea, that all the turbines share.
+
+In deep water, the steel pole under the turbine has to be longer, and also thicker.
 
 1. Finish the method `cable`. [`COAST`](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/java/jquanta/energy/exercises/level2/WhereDoesTheWindFarmGo.java#L46-L53) has 14 places where a cable can come on land. Which one is the closest?
 2. Finish the method `cost`. What does one turbine cost in both squares?
@@ -123,7 +130,7 @@ For the cost, `FOR_METER_OF_DEPTH.times(...)` wants a plain number. `square.dept
 <details>
 <summary>The answer</summary>
 
-Near the coast, 24 meters deep and with 41 km of cable: **€21.6 million**. In the middle, 39 meters deep and with 247 km of cable: **€32.7 million**.
+Near the coast, 24 meters deep and with 41 km of cable: **€45.4 million**. In the middle, 39 meters deep and with 247 km of cable: **€62.2 million**.
 
 </details>
 
@@ -153,26 +160,28 @@ return sorted;
 <details>
 <summary>What the map should look like</summary>
 
-![A map of the North Sea with the price in colors. The cheapest squares are along the coasts of Denmark, Germany, the Netherlands and England. The middle of the sea is more expensive. The deep north is empty](price_map.png)
+![A map of the North Sea with the price in colors. The cheapest squares are west of Denmark. Along the coasts of Germany, the Netherlands and England, it costs a bit more. The middle of the sea is the most expensive. The deep north is empty](price_map.png)
 
 </details>
 
 <details>
 <summary>The answer</summary>
 
-2. **€34.10** for one MWh near the coast, and **€47.55** in the middle.
+2. **€71.76** for one MWh near the coast, and **€90.43** in the middle.
 3. **132** of the 314 squares.
 4. The best five:
 
 | Place | Depth | Cable | Price |
 |---|---|---|---|
-| 57.0, 8.0: northwest of Denmark | 25 m | 36 km | €32.15 |
-| 55.0, 8.0: near the island of Sylt | 22 m | 59 km | €32.78 |
-| 53.0, 4.5: near Texel | 16 m | 59 km | €33.26 |
-| 55.5, 7.5: west of Esbjerg | 28 m | 58 km | €33.38 |
-| 57.0, 7.5: a bit further from Denmark | 32 m | 55 km | €33.43 |
+| 57.0, 7.5: northwest of Denmark | 32 m | 55 km | €67.01 |
+| 57.0, 8.0: the square next to it, closer to the coast | 25 m | 36 km | €67.33 |
+| 56.5, 7.5: west of Denmark | 34 m | 49 km | €67.51 |
+| 55.5, 7.5: west of Esbjerg | 28 m | 58 km | €68.36 |
+| 55.0, 8.0: near the island of Sylt | 22 m | 59 km | €69.46 |
 
-Real companies found the same coasts. Denmark's largest wind farm, Thor, was finished there at the end of 2026: 72 turbines, in water of 28 meters deep. And our first square, `at(52.5, 4)`, has two older Dutch wind farms in it, Luchterduinen and Prinses Amalia.
+Look at the first two. Number 1 has deeper water and a longer cable, but it still wins, because there is a bit more wind.
+
+Real companies found the same coast. In the third square stands the largest wind farm of Denmark, Thor. In December 2026, the last of its 72 turbines was put up, in water of about 28 meters deep. And our first square, `at(52.5, 4)`, has two older Dutch wind farms in it, Luchterduinen and Prinses Amalia.
 
 </details>
 
@@ -183,11 +192,13 @@ Find the square with the most wind of all 314. What would the electricity cost t
 <details>
 <summary>The answer</summary>
 
-The square at 61.0, −2.5, north of Shetland, has an average of 10.6 m/s. But it is 216 meters deep, and the cable is 391 kilometers long. The price would be **€93.84**, nearly three times as much. The windiest place is one of the worst.
+The square at 61.0, −2.5, north of Shetland, has an average of 10.6 m/s. But it is 216 meters deep, and the cable is 391 kilometers long. The price would be **€119.34** for one MWh. At the best place, it's €67.01.
+
+So it costs **nearly twice as much**. The windiest place is a bad place for a wind farm.
 
 </details>
 
-There are turbines that float, tied to the bottom with chains. They don't care much about the depth. They are still very expensive, but they would open up all those empty squares.
+There are turbines that float, tied to the bottom with chains. For them, the depth matters much less. They are still very expensive. But with them, you could use all those empty squares.
 
 ## Step 6: wind or sun?
 
@@ -211,10 +222,10 @@ ClimateSquare utrecht = ClimateSquare.closest(land,
 <details>
 <summary>The answer</summary>
 
-1. 4.49 TWh a year, for about **1.8 million homes**.
-2. **338,000 square meters** near Utrecht: 47 football fields for one turbine. Near Seville, **210,000 square meters**.
+1. 4.71 TWh a year, for about **1.9 million homes**.
+2. **354,000 square meters** near Utrecht: 50 football fields for one turbine. Near Seville, **220,000 square meters**.
 
-But don't choose too quickly. The sun shines in summer, and most wind blows in winter. A country that has both needs less storage.
+But don't choose too quickly. The sun shines most in summer, and the wind blows most in winter. A country that has both needs less storage.
 
 </details>
 
@@ -226,39 +237,82 @@ And cheap for whom? The cheapest places are close to the coast, where people see
 
 ## How sure is this?
 
+- **Exact:** the sums, for every square and every wind speed.
 - **From real sources:** the wind, the depth, the turbine, and how the cost grows with the depth and the cable.
-- **Our price is too low.** The price list comes from a Danish study. It doesn't have everything in it, such as the transformer at sea, and building has become more expensive. A Dutch study of 2026 counts €2,603 for every kilowatt. In our list, it's €1,437 near the coast. In 2025, not one company wanted to build a new Dutch wind farm without help. So use this map to **compare** places, and not to buy a wind farm.
 - **Our choice:** the 85%, the tenth of the cost for every year, and the 14 places on the coast.
-- **Left out:**
-  - **Everything that is in the way:** ships, nature, fishing, sand, cables, and areas of the army.
-  - **The borders.** A cable goes to the closest coast, also if that is another country.
-  - **One year.** 2025 was a bit less windy or more windy than others. A real company looks at 20 years.
-  - **A square is large.** The depth is the average of 30 by 55 kilometers.
+
+**Our price can be too low.** The price list comes from the Danish government. A Dutch study of 2026 looks at a wind farm without the transformer and the cable to the coast. It counts €2,603 for every kilowatt. With our list, that's about €2,170 near the coast. So the Dutch number is a fifth higher. In 2025, not one company wanted to build a new Dutch wind farm without help.
+
+The Danish list is made for water of 20 to 40 meters deep, and cables of 20 to 100 kilometers. For longer cables, companies use direct current. That needs other machines, with other prices. In step 5, we go far outside the list. So there, our price is only a rough idea.
+
+**Left out:**
+
+- **Everything that is in the way:** ships, nature, fishing, sand, cables, and areas of the army.
+- **The borders.** A cable goes to the closest coast, also if that is another country.
+- **Other years.** We only have 2025. A real company looks at 20 years.
+- **What is inside a square.** The depth is the average of 30 by 55 kilometers.
+
+So use this map to **compare** places, and not to buy a wind farm. The best five are so close together that another year, or another price list, could change their order.
 
 ## Extra challenges
 
-- **How often does it stand still?** At the best place, how many hours in 2025 did the turbine not turn at all? And how many hours did it give its full power?
-- **A more expensive cable.** Make the cable twice as expensive. Does the best place change?
-- **Your own forbidden area.** Draw a nature reserve with `GeoPolygon.circle(place, radius)`, and leave out all squares with their center in it. `polygon.contains(place)` tells you.
-- **A smaller turbine.** Make a `WindTurbine` with a diameter of 160 meters and a power of 8 megawatts. How much does it make, compared to the big one?
-- **When the wind drops.** The turbine gives 6.5 MW at 8 m/s. Guess what it gives at 9 m/s, and check it.
+**How often does it stand still?** At the best place, how many hours in 2025 did the turbine not turn at all? And how many hours did it give its full power?
 
 <details>
-<summary>Some answers</summary>
+<summary>The answer</summary>
 
-- **How often does it stand still?** 420 hours, and it gave its full power for 3,234 hours. That's more than a third of the year.
-- **When the wind drops:** 9.2 MW. One meter per second makes a difference of 42%.
+It stood still for **396 hours**, and it gave its full power for **3,639 hours**. That's 5 months of the year.
 
 </details>
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-energy#for-parents-and-teachers).
+**A more expensive cable.** Make the cable twice as expensive. Does the best place change?
 
-## Where the numbers come from
+<details>
+<summary>The answer</summary>
+
+**Yes.** Now the square next to it wins, at 57.0, 8.0, for €71.41. Its cable is only 36 kilometers long. The old winner needs 55 kilometers, and falls to number 3, with €72.96.
+
+So a bit more wind isn't always worth a longer cable. It depends on what the cable costs.
+
+</details>
+
+**Your own forbidden area.** Draw a nature reserve with `GeoPolygon.circle(place, radius)`, and leave out all squares with their center in it. `polygon.contains(place)` tells you. What if the reserve is a circle of 100 kilometers around the best place?
+
+<details>
+<summary>The answer</summary>
+
+Then **124** of the 132 squares are left. The best one is now the square west of Esbjerg, for **€68.36**. That's only 2% more. So here, nature costs very little.
+
+</details>
+
+**A smaller turbine.** Make a `WindTurbine` with a diameter of 160 meters and a power of 8 megawatts. It catches the same part of the wind as the big one: 0.456. How much does it make at the best place, compared to the big one?
+
+<details>
+<summary>The answer</summary>
+
+**35.0 GWh** a year, and the big one makes 70.3. That's about half.
+
+Its blades catch the wind from a circle that is less than half as large. So for the same electricity, you need two poles in the sea instead of one.
+
+</details>
+
+**When the wind drops.** The turbine gives 6.5 MW at 8 m/s. Guess what it gives at 9 m/s, and check it.
+
+<details>
+<summary>The answer</summary>
+
+**9.2 MW.** One meter per second makes a difference of 42%.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The wind, the depth and the sunshine:** ERA5 of the [Copernicus Climate Change Service](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels), of the European Union.
-- **The turbine:** the [IEA 15-megawatt turbine](https://www.nrel.gov/docs/fy20osti/75698.pdf). Researchers designed it, so that everybody can calculate with the same one.
-- **The price list:** our summary of the formulas of the [Danish Energy Agency](https://ens.dk/media/3268/download) for a turbine of this size.
-- **What it costs now:** the [advice of PBL](https://www.pbl.nl/en/downloads/pbl-2026-advice-offshore-wind-tender-2026-5971pdf) for a Dutch wind farm, 2026. Nobody wanted to build: [the Dutch government](https://english.rvo.nl/news/no-applications-construction-new-wind-farm-north-sea), 2025.
+- **The turbine:** the [IEA 15-megawatt turbine](https://docs.nlr.gov/docs/fy20osti/75698.pdf). Researchers designed it, so that everybody can calculate with the same one.
+- **The price list:** the [technology catalogue](https://ens.dk/en/analyses-and-statistics/technology-data-generation-electricity-and-district-heating) of the Danish Energy Agency, August 2026, table 7 of the chapter about wind at sea. It gives the costs for every megawatt, in euros of 2023. We calculated them for a turbine of 15 megawatts.
+- **What it costs now:** the [advice of PBL](https://www.pbl.nl/en/downloads/pbl-2026-advice-offshore-wind-tender-2026-5971pdf) for a Dutch wind farm, 2026. Nobody wanted to build: a [letter of the Dutch government](https://english.rvo.nl/sites/default/files/2025-11/Letter-to-Parliament-Outcome-tender-Nederwiek-I-A-October2025.pdf), 2025.
 - **Thor:** [RWE](https://thor.rwe.com/about), and [all turbines are up](https://www.rwe.com/en/press/rwe-offshore-wind-gmbh/2026-12-07-thor-all-turbines-installed-at-denmarks-largest-offshore-wind-farm/), December 2026.
 - **The birds:** the [start-stop procedure](https://www.noordzeeloket.nl/en/functions-use/offshore-wind-energy/start-stop/movie-start-stop/shutting-down-offshore-wind-turbines-during-peak) of the Dutch government.
 - **The land on the map:** made with [Natural Earth](https://www.naturalearthdata.com), free for everybody.

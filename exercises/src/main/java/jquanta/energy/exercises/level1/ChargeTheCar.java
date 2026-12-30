@@ -82,6 +82,11 @@ public class ChargeTheCar {
         // Extra challenges
         System.out.println("One hour with tax: " + costOfOneHour(lowest).plus(TAX.cost(CHARGER.multiply(ONE_HOUR))));
         System.out.println("Hours below the tax: " + may.stream().filter(hour -> hour.price().perMegawattHour() + TAX.perMegawattHour() < 0).count());
+        for (String country : MAY.countries()) {
+            List<HourPrice> prices = MAY.prices(country);
+            int bestThere = bestStart(prices, 5);
+            System.out.println(country + ": from " + bestThere + ":00, " + cost(prices, bestThere, 5));
+        }
     }
 
     /** Step 1: the hour with the lowest price. */

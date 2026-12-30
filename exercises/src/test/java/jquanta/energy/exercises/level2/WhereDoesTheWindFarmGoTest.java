@@ -46,7 +46,7 @@ public class WhereDoesTheWindFarmGoTest {
         assertNotNull(cable, "cable still returns null");
         assertEquals(0, cable.si, 1e-6);
         assertNotNull(cost, "cost still returns null");
-        assertEquals(15_900_000 + 1_650_000, cost.amount(), 1e-3);
+        assertEquals(40_500_000 + 750_000, cost.amount(), 1e-3);
     }
 
     @Test
@@ -54,7 +54,7 @@ public class WhereDoesTheWindFarmGoTest {
         EnergyPrice price = WhereDoesTheWindFarmGo.price(SQUARE);
 
         assertNotNull(price, "price still returns null");
-        assertEquals(1_755_000.0 / 38_250, price.perMegawattHour(), 1e-6);
+        assertEquals(4_125_000.0 / 38_250, price.perMegawattHour(), 1e-6);
     }
 
     @Test

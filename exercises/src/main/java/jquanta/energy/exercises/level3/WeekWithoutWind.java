@@ -13,6 +13,7 @@ import org.djunits.quantity.*;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -107,6 +108,17 @@ public class WeekWithoutWind {
             System.out.println();
         }
         futureChart(5).show();
+
+        // Extra challenges
+        System.out.printf("Only 5 times the wind: %.0f GWh missing, only 5 times the sun: %.0f GWh%n",
+                gwh(missing(hour -> gap(hour, 5, 1))), gwh(missing(hour -> gap(hour, 1, 5))));
+        System.out.printf("NorNed ten times as large: %.0f GWh missing%n", gwh(missing(hour -> gapWithNorNed(hour, 10))));
+        System.out.printf("Everybody a bit less: at most %.1f GW%n", gw(largest(WeekWithoutWind::gapWithLess)));
+        for (int size : new int[] {1, 10, 50}) {
+            Energy batteries = new Energy(size, Energy.Unit.GWh);
+            System.out.printf("A clever battery of %d GWh: at most %.1f GW, with 5 times as much wind and sun %.1f GW%n", size,
+                    gw(lowestLimit(hour -> gap(hour, 1), batteries)), gw(lowestLimit(hour -> gap(hour, 5), batteries)));
+        }
     }
 
     static List<HourWeather> day(LocalDate day) {
@@ -180,7 +192,12 @@ public class WeekWithoutWind {
      * @param times how many times as much wind and sun as in 2024
      */
     static Power gap(HourWeather hour, double times) {
-        Power weather = wind(hour).add(sun(hour)).scaleBy(times);
+        return gap(hour, times, times);
+    }
+
+    /** Extra: with one number for the wind, and another one for the sun. */
+    static Power gap(HourWeather hour, double timesWind, double timesSun) {
+        Power weather = wind(hour).scaleBy(timesWind).add(sun(hour).scaleBy(timesSun));
         return use(hour).subtract(weather).subtract(NUCLEAR).subtract(fromCables(hour));
     }
 
@@ -209,6 +226,56 @@ public class WeekWithoutWind {
             }
         }
         return missing;
+    }
+
+    /** Extra: everything that is missing without batteries. Hours with too much don't help the others. */
+    static Energy missing(Function<HourWeather, Power> gap) {
+        return sum(WEATHER.stream().filter(hour -> gap.apply(hour).gt(Power.ZERO)).toList(), gap);
+    }
+
+    /** Extra: the largest gap of all hours. */
+    static Power largest(Function<HourWeather, Power> gap) {
+        return WEATHER.stream().map(gap).max(Comparator.comparingDouble(power -> power.si)).orElseThrow();
+    }
+
+    /** Extra: the gap if the cable NorNed were so many times as large. */
+    static Power gapWithNorNed(HourWeather hour, double times) {
+        Interconnector norNed = Interconnector.NORTH_SEA.stream().filter(cable -> cable.name().equals("NorNed")).findFirst()
+                .orElseThrow();
+        Power more = norNed.capacity().scaleBy(times - 1);
+        return to(norNed, hour).equals(HOME) ? gap(hour, 1).subtract(Interconnector.arrives(more)) : gap(hour, 1).add(more);
+    }
+
+    /** Extra: the gap if everybody uses 5% less from 17:00 to 20:00. */
+    static Power gapWithLess(HourWeather hour) {
+        boolean evening = hour.hour() >= 17 && hour.hour() < 20;
+        return evening ? gap(hour, 1).subtract(use(hour).scaleBy(0.05)) : gap(hour, 1);
+    }
+
+    /**
+     * Extra: the power stations never give more than this limit, and the batteries do the rest. When the gap is smaller than the
+     * limit, the power stations fill the batteries again. Is there enough in the batteries in every hour?
+     */
+    static boolean enough(Function<HourWeather, Power> gap, Energy size, Power limit) {
+        Energy inBattery = size;
+        for (HourWeather hour : WEATHER) {
+            Energy after = inBattery.subtract(gap.apply(hour).subtract(limit).multiply(ONE_HOUR));
+            if (after.lt(Energy.ZERO)) {
+                return false;
+            }
+            inBattery = after.gt(size) ? size : after;
+        }
+        return true;
+    }
+
+    /** Extra: the lowest limit that works. It starts at the largest gap, and goes down by 10 megawatts each time. */
+    static Power lowestLimit(Function<HourWeather, Power> gap, Energy size) {
+        Power step = new Power(10, Power.Unit.MW);
+        Power limit = largest(gap);
+        while (enough(gap, size, limit.subtract(step))) {
+            limit = limit.subtract(step);
+        }
+        return limit;
     }
 
     /** Step 2: the use, the wind and the sun in every hour. */

@@ -99,4 +99,17 @@ public class HeatPumpOrGasAnswersTest {
     private static Temperature degrees(double degrees) {
         return new Temperature(degrees, Temperature.Unit.degC);
     }
+
+    @Test
+    public void testBetterWalls() {
+        Country netherlands = country("Netherlands");
+        double gas = netherlands.gas().cost(gas(heat(AMSTERDAM))).amount();
+        double pump = netherlands.electricity().cost(electricity(AMSTERDAM)).amount();
+        assertEquals(0.5, 75 / LOSS_PER_DEGREE.getInUnit(Power.Unit.W), 1e-9);
+        assertEquals(865, gas / 2, 0.5);
+        assertEquals(1033, gas - pump, 0.5);
+        assertEquals(348, pump / 2, 0.5);
+        assertEquals(1381, gas - pump / 2, 0.5);
+        assertEquals(516, (gas - pump) / 2, 0.5);
+    }
 }

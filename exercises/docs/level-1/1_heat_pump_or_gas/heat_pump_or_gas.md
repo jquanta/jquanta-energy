@@ -4,16 +4,14 @@
 
 ![A warm house on a cold day. Heat leaks out through the roof and the walls. On the left, a gas boiler burns gas. On the right, a heat pump takes heat out of the cold air outside](heat_leaks.svg)
 
-It is freezing outside, and still a machine next to the house pulls heat out of the air. That sounds like a trick. But your fridge does the same every day: it takes heat out of cold food, and gives it to the kitchen. Feel the back of a fridge: it is warm.
+It's freezing outside. Still, a machine next to the house pulls heat out of the air. That sounds like a trick, but your fridge does it every day. It takes heat out of cold food, and gives it to the kitchen. Feel the back or the side of a fridge that is working: it's warm.
 
-People argue a lot about heat pumps. "It's too cold here." "Electricity is far too expensive." You don't have to argue, because you can calculate it, with the real weather of 2025 and the real prices of 2026.
+People argue a lot about heat pumps. "It's too cold here." "Electricity is far too expensive." You don't have to argue. You can calculate it, with the real weather of 2025 and the real prices of 2026.
 
 - **Level:** 1, from about 13 years old
 - **Energy:** how a house loses heat, and what a boiler and a heat pump do about it
 - **Java:** your own methods, a `for` loop, units and a chart
 - **You get:** [the temperature of every day of 2025 in 24 cities](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/resources/data/europe/era5/cities_2025.csv), and the prices of gas and electricity in 10 countries
-
-Guess first: for the same warm house in Amsterdam, how much does a heat pump cost in a year? Half as much as gas, just as much, or twice as much?
 
 ## The science: you don't make heat, you replace it
 
@@ -22,6 +20,8 @@ A warm house loses heat all day, through the walls, the windows and the roof. If
 **Power** is how fast you use energy. We measure it in watts (W) or kilowatts (kW). **Energy** is what you use in the end, and what you pay for. We measure it in kilowatt-hours (kWh). Use a power of 1 kW for one hour, and you have used 1 kWh.
 
 In Java, those are two different types: `Power` and `Energy`. If you mix them up, your program doesn't even start.
+
+**Guess first:** with gas, the house in Amsterdam costs about €1,700 a year. What does the same warm house cost with a heat pump? **Less than half**, **about the same**, or **twice as much**?
 
 ## Step 1: how fast does the heat leak?
 
@@ -126,11 +126,11 @@ For the CO₂, take `CO2_OF_CUBIC_METER` as many times as there are cubic meters
 
 ## Step 4: a pump for heat
 
-A heat pump doesn't make heat. It moves heat that is already there. Even air of −10 °C still has a lot of heat in it: it could be much colder. The electricity is only for the moving. So **1 kWh of electricity can give 3 kWh of heat**, or more. That breaks no law of nature, because the other 2 kWh come from the air outside.
+A heat pump doesn't make heat. It moves heat that is already there. Even air of −10 °C still has a lot of heat in it: it could be much colder. The electricity is only for the moving. So **1 kWh of electricity can give 3 kWh of heat**, or more. The other 2 kWh come from the air outside.
 
-How many times? That depends on how far the heat pump has to lift the heat: from the cold air to the warm water in your radiators. That's like carrying water up the stairs: every extra floor takes more work. On a cold day, it's bad in two ways. The air is colder, and the water in the radiators has to be warmer.
+How many times? That depends on how far the heat pump has to lift the heat: from the cold air to the warm water in your radiators. That's like carrying water up the stairs: every extra floor takes more work. A cold day makes it harder in two ways: the air is colder, and the water in the radiators has to be warmer.
 
-The method `timesTheHeat` is ready for you. It's a formula of three researchers, who looked at many heat pumps, and at how well they work in real houses.
+The method `timesTheHeat` is ready for you. The formula in it comes from three researchers. They looked at many heat pumps, and at how well they work in real houses.
 
 Print `timesTheHeat` for −10, 0, 7 and 15 °C. When is a heat pump at its best?
 
@@ -196,9 +196,11 @@ You need `import jquanta.common.charts.SimpleChart;` at the top of the file.
 <summary>The answer</summary>
 
 2. **2,855 kWh.** Over the whole year, you get 3.22 times as much heat as electricity.
-3. **€697**, and **0.72 tons of CO₂**. So in Amsterdam, a heat pump costs less than half as much to run, and gives about a third of the CO₂.
+3. **€697**, and **0.72 tons of CO₂**.
 
-One kWh of electricity costs 1.5 times as much as one kWh of gas in the Netherlands. But you need 3.7 times less of it.
+And your guess? With €697 against €1,730, the heat pump costs **less than half**. It also gives only about a third of the CO₂.
+
+How can that be? One kWh of electricity costs 1.5 times as much as one kWh of gas in the Netherlands. But you need 3.7 times less of it.
 
 </details>
 
@@ -237,11 +239,11 @@ for (Country country : Country.ALL) {
 | Madrid, Spain | 6,531 kWh | €600 | €479 | 1.38 t | 0.29 t |
 | Stockholm, Sweden | 12,997 kWh | €3,326 | €1,380 | 2.75 t | 0.16 t |
 
-It saves the most in Stockholm, the coldest city of them all. So "it's too cold here" isn't the point. In Budapest, it's a tie: gas is very cheap there. In all ten cities, the heat pump gives less CO₂.
+It saves the most in **Stockholm**, the coldest city of them all. So "it's too cold here" isn't the point. In **Budapest**, it saves nothing: gas is very cheap there. In all ten cities, the heat pump gives less CO₂.
 
 </details>
 
-So what decides? Not so much the weather. It's the price of electricity compared to the price of gas. And that is for a large part a choice of people: the taxes on both of them.
+So what decides? Not so much the weather. It's the price of electricity, compared to the price of gas. A large part of both prices is tax, and people choose how high a tax is.
 
 ## What it means for people
 
@@ -251,36 +253,82 @@ A heat pump also hangs outside and makes some noise. And if a whole street gets 
 
 ## How sure is this?
 
+- **Exact:** the sums. All 365 days are in them.
 - **From real sources:** the temperatures, the prices, the CO₂, the energy in the gas, and the formula for the heat pump.
-- **Our choice:** the house. 150 watts for every degree is a normal house, but yours can be anything from 50 to 400. A house that loses twice as much costs twice as much, with both machines. So the winner stays the same. Our boiler is a good modern one. In a real house, it can be a bit better or worse.
-- **Check it with your own home:** look up the gas or electricity that you used last year. Then change `LOSS_PER_DEGREE` until your program gives the same.
-- **Left out:**
-  - **Hot water** for the shower.
-  - **The fixed part of the bill.** Without gas, you don't pay for the gas connection anymore. That's good for the heat pump.
-  - **CO₂ before the boiler.** For electricity, everything counts, also building the power stations. For gas, only the burning. Gas also leaks on its way to you, so the real number is higher.
-  - **The liquid inside a heat pump.** Some of them warm up the Earth if they leak. New machines use better ones.
+- **Our choice:** the house. 150 watts for every degree is a normal house, but yours can be anything from 50 to 400. A house that loses twice as much costs twice as much, with both machines. So the winner stays the same. Our boiler is a good modern one.
+
+**Left out:**
+
+- **Hot water** for the shower.
+- **The fixed part of the bill.** Without gas, you don't pay for the gas connection anymore. That's good for the heat pump.
+- **CO₂ before the boiler.** For electricity, everything counts, also building the power stations. For gas, only the burning. Gas also leaks on its way to you, so the real number is higher.
+- **The liquid inside a heat pump.** Some of these liquids warm up the Earth if they leak. New machines use better ones.
+
+So a real bill can easily be a few hundred euros higher or lower. Check it with your own home: look up the gas or electricity that you used last year for heating. Then change `LOSS_PER_DEGREE` until your program gives the same.
 
 ## Extra challenges
 
-- **Warm feet.** Under a warm floor, the water isn't as hot as in radiators: `30 - 0.5 * degrees` instead of `40 - degrees`. How much electricity does that save?
-- **A country that burns coal.** In Poland, one kWh of electricity gives 591 grams of CO₂. Is a heat pump in Warsaw cleaner than gas? And how dirty may electricity be before gas wins in Amsterdam?
-- **The coldest day.** Which day of 2025 was the coldest in Amsterdam? How much power does the heat pump use that day?
-- **Your own house.** `ClimateSquare.fromResource("/data/europe/era5/climate_2025.csv")` has the days of 2025 for all of Europe, in squares of 1 degree. `ClimateSquare.closest(squares, place)` finds yours. How much heat would the house need where you live? And in Tromsø, in the far north of Norway?
-- **Better walls.** What if you first insulate the house, so it loses only 75 watts for every degree? Compare that with what a heat pump saves.
+**Warm feet.** Under a warm floor, the water isn't as hot as in radiators: `30 - 0.5 * degrees` instead of `40 - degrees`. How much electricity does that save?
 
 <details>
-<summary>Some answers</summary>
+<summary>The answer</summary>
 
-- **Warm feet:** 2,538 kWh instead of 2,855. That's 11% less.
-- **A country that burns coal:** 203 grams of CO₂ for one kWh of heat in Warsaw, and 212 with gas. So it's nearly the same, but the heat pump gets cleaner every time a coal power station closes. In Amsterdam, gas wins only above 681 grams.
-- **The coldest day:** 25 December, with −2.6 °C on average. The heat pump uses 1.31 kW, all day long.
-- **Tromsø:** 20,887 kWh, more than twice as much as in Amsterdam.
+2,538 kWh instead of 2,855. That's **11% less**. The heat pump doesn't have to lift the heat as far.
 
 </details>
 
-Finished, or really stuck? There is a solution as well. Ask your parent or teacher: [this is where they find it](https://github.com/jquanta/jquanta-energy#for-parents-and-teachers).
+**A country that burns coal.** In Poland, one kWh of electricity gives 591 grams of CO₂. Is a heat pump in Warsaw cleaner than gas? And how dirty may electricity be before gas wins in Amsterdam?
 
-## Where the numbers come from
+<details>
+<summary>The answer</summary>
+
+In Warsaw, the heat pump gives **203 grams** of CO₂ for one kWh of heat, and gas gives **212**. That's nearly the same. But the heat pump gets cleaner every time a coal power station closes. The boiler doesn't.
+
+In Amsterdam, gas wins only if one kWh of electricity gives more than **681 grams**.
+
+</details>
+
+**The coldest day.** Which day of 2025 was the coldest in Amsterdam? How much power does the heat pump use that day?
+
+<details>
+<summary>The answer</summary>
+
+**25 December**, with −2.6 °C on average. The heat pump uses **1.31 kW**, all day long. You need that number again in [Every car charges at six](../../level-3/2_every_car_at_six/every_car_at_six.md).
+
+</details>
+
+**Your own house.** `ClimateSquare.fromResource("/data/europe/era5/climate_2025.csv")` has the days of 2025 for all of Europe, in squares of 1 degree. `ClimateSquare.closest(squares, place)` finds yours. How much heat would the house need where you live? And in Tromsø, in the far north of Norway?
+
+<details>
+<summary>The answer</summary>
+
+In Tromsø: **20,887 kWh**, more than twice as much as in Amsterdam. For your own place, only your program knows.
+
+</details>
+
+**Better walls.** You have money for one thing: a heat pump, or better walls. With better walls, the house in Amsterdam loses only 75 watts for every degree. Which one saves more in a year? And what do they save together?
+
+<details>
+<summary>The answer</summary>
+
+75 watts is half of 150, so you need half as much heat on every day.
+
+| | Costs in a year | Saves |
+|---|---|---|
+| As it was, with gas | €1,730 | |
+| Better walls, with gas | €865 | €865 |
+| A heat pump | €697 | €1,033 |
+| Both | €348 | €1,381 |
+
+(We rounded every number at the end.)
+
+The heat pump saves more. But look at "both": that's less than €865 and €1,033 together. With better walls, there is less left to save.
+
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+## Where this comes from
 
 - **The temperatures:** ERA5 of the [Copernicus Climate Change Service](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels), of the European Union.
 - **The formula for the heat pump:** [Time series of heat demand and heat pump efficiency for energy system modeling](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6773861/), by Oliver Ruhnau, Lion Hirth and Aaron Praktiknjo, 2019. The 0.85 in it is their correction for real houses.

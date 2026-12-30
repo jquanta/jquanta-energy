@@ -95,4 +95,38 @@ public class WeekWithoutWindAnswersTest {
             assertEquals(missing[i], gwh(missing(times, new Energy(sizes[i], Energy.Unit.GWh))), 0.5, times + " times, " + sizes[i]);
         }
     }
+
+    @Test
+    public void testOnlyMoreWind() {
+        assertEquals(1976, gwh(missing(hour -> gap(hour, 1))), 0.5);
+        assertEquals(1060, gwh(missing(hour -> gap(hour, 5))), 0.5);
+        assertEquals(1435, gwh(missing(hour -> gap(hour, 5, 1))), 0.5);
+        assertEquals(1504, gwh(missing(hour -> gap(hour, 1, 5))), 0.5);
+        assertEquals(15.3, gw(largest(hour -> gap(hour, 5, 1))), 0.05);
+        assertEquals(16.5, gw(largest(hour -> gap(hour, 1, 5))), 0.05);
+    }
+
+    @Test
+    public void testBiggerCable() {
+        assertEquals(1976, gwh(missing(hour -> gapWithNorNed(hour, 1))), 0.5);
+        assertEquals(962, gwh(missing(hour -> gapWithNorNed(hour, 10))), 0.5);
+    }
+
+    @Test
+    public void testEverybodyABitLess() {
+        assertEquals(15.6, gw(largest(WeekWithoutWind::gapWithLess)), 0.05);
+    }
+
+    @Test
+    public void testCleverBattery() {
+        checkLimit(1, 15.5, 14.8);
+        checkLimit(10, 13.7, 12.3);
+        checkLimit(50, 11.7, 9.4);
+    }
+
+    private static void checkLimit(double size, double now, double fiveTimes) {
+        Energy batteries = new Energy(size, Energy.Unit.GWh);
+        assertEquals(now, gw(lowestLimit(hour -> gap(hour, 1), batteries)), 0.05);
+        assertEquals(fiveTimes, gw(lowestLimit(hour -> gap(hour, 5), batteries)), 0.05);
+    }
 }

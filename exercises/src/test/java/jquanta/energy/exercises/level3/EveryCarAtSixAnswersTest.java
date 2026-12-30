@@ -86,4 +86,31 @@ public class EveryCarAtSixAnswersTest {
     private static double peak(List<Power> street) {
         return kw(street.get(busiest(street)));
     }
+
+    @Test
+    public void testEverybodyAtTwo() {
+        List<Power> street = atTwo(HOMES, CARS);
+        assertEquals("2:00", time(busiest(street)));
+        assertEquals(1100 + kw(HOMES.get(56)), peak(street), 1e-6);
+        assertEquals(1179, peak(street), 0.5);
+    }
+
+    @Test
+    public void testSlowChargers() {
+        Charging slow = (homes, cars) -> atOnce(homes, cars, new Power(3.7, Power.Unit.kW));
+        assertEquals(472, peak(slow.street(HOMES, CARS)), 0.5);
+        assertEquals("19:00", time(busiest(slow.street(HOMES, CARS))));
+        assertEquals(0, chance(50, slow), 1e-9);
+        assertEquals(0.012, chance(60, slow), 1e-9);
+        assertEquals(0.794, chance(75, slow), 1e-9);
+        assertEquals(1, chance(100, slow), 1e-9);
+        assertEquals(1.9, 7 / 3.7, 0.05);
+    }
+
+    @Test
+    public void testFairPlan() {
+        assertEquals("4:00", time(64));
+        assertEquals(27, full(HOMES, CARS, 64));
+        assertEquals(100, full(HOMES, CARS, LEAVE));
+    }
 }

@@ -28,12 +28,12 @@ public class WhereDoesTheWindFarmGo {
     /** Turbines take wind from each other, and sometimes one is broken. So 85% is left. */
     static final double LEFT = 0.85;
 
-    /** One turbine, with everything that costs the same everywhere. */
-    static final Euro FIXED = new Euro(15_900_000);
+    /** One turbine, with everything that costs the same everywhere, such as a part of the transformer at sea. */
+    static final Euro FIXED = new Euro(40_500_000);
     /** The pole that carries it gets longer and thicker in deeper water. */
-    static final Euro FOR_METER_OF_DEPTH = new Euro(165_000);
+    static final Euro FOR_METER_OF_DEPTH = new Euro(75_000);
     /** Its part of the cable to the coast. */
-    static final Euro FOR_KILOMETER_OF_CABLE = new Euro(42_000);
+    static final Euro FOR_KILOMETER_OF_CABLE = new Euro(76_000);
     /** In deeper water, you can't put a pole on the bottom anymore. */
     static final Length TOO_DEEP = new Length(60, Length.Unit.m);
     /** What you pay every year: a tenth of the cost, for the loan and for the repairs. */
@@ -97,6 +97,18 @@ public class WhereDoesTheWindFarmGo {
         System.out.printf("At 8 m/s: %.1f MW, at 9 m/s: %.1f MW%n", megawatts(eight), megawatts(new Speed(9, Speed.Unit.m_s)));
         System.out.printf("Standing still at the best place: %.0f hours, full power: %.0f hours%n",
                 hours(best.getFirst(), 0), hours(best.getFirst(), 1));
+        for (int times : new int[] {1, 2, 5}) {
+            System.out.println("A cable that is " + times + " times as expensive:");
+            for (WindSquare square : cheapest(possible(), times).subList(0, 5)) {
+                System.out.printf("  %s, with this cable %s%n", describe(square), price(square, times));
+            }
+        }
+        List<WindSquare> outside = cheapest(outside(best.getFirst().center(), new Length(100, Length.Unit.km)));
+        System.out.println(outside.size() + " squares are outside the nature reserve. The best: " + describe(outside.getFirst()));
+        for (WindSquare square : List.of(best.getFirst(), coast)) {
+            System.out.printf("The smaller turbine: %.1f GWh, the big one %.1f%n", gigawattHours(energyInYear(square, SMALLER)),
+                    gigawattHours(energyInYear(square)));
+        }
     }
 
     static final Duration YEAR = new Duration(365, Duration.Unit.day);
@@ -119,9 +131,13 @@ public class WhereDoesTheWindFarmGo {
 
     /** Step 2: what one turbine makes here in a year. */
     static Energy energyInYear(WindSquare square) {
+        return energyInYear(square, TURBINE);
+    }
+
+    static Energy energyInYear(WindSquare square, WindTurbine turbine) {
         Energy total = Energy.ZERO;
         for (Map.Entry<Speed, Duration> entry : square.wind().entrySet()) {
-            Power power = TURBINE.power(entry.getKey());
+            Power power = turbine.power(entry.getKey());
             total = total.add(power.multiply(entry.getValue()));
         }
         return total.scaleBy(LEFT);
@@ -170,6 +186,27 @@ public class WhereDoesTheWindFarmGo {
         return new Area(energy.divide(fromSquareMeter).si, Area.Unit.m2);
     }
 
+    /** Extra: the price if every kilometer of cable is this many times as expensive. */
+    static EnergyPrice price(WindSquare square, double times) {
+        Euro moreForCable = FOR_KILOMETER_OF_CABLE.times((times - 1) * cable(square).getInUnit(Length.Unit.km));
+        double megawattHours = energyInYear(square).getInUnit(Energy.Unit.MWh);
+        return new EnergyPrice(cost(square).plus(moreForCable).amount() * EVERY_YEAR / megawattHours);
+    }
+
+    static List<WindSquare> cheapest(List<WindSquare> squares, double times) {
+        return squares.stream().sorted(Comparator.comparing(square -> price(square, times))).toList();
+    }
+
+    /** Extra: the possible squares that are not in a nature reserve around this place. */
+    static List<WindSquare> outside(GeoPlace place, Length radius) {
+        GeoPolygon reserve = GeoPolygon.circle(place, radius);
+        return possible().stream().filter(square -> !reserve.contains(square.center())).toList();
+    }
+
+    /** Extra: a smaller turbine, that catches the same part of the wind. */
+    static final WindTurbine SMALLER = new WindTurbine(new Length(160, Length.Unit.m), new Power(8, Power.Unit.MW), 0.456,
+            new Speed(3, Speed.Unit.m_s), new Speed(25, Speed.Unit.m_s));
+
     /** Extra: how many hours a year does the turbine give this part of its power? */
     static double hours(WindSquare square, double part) {
         return square.wind().entrySet().stream().filter(entry -> TURBINE.part(entry.getKey()) == part)
@@ -183,7 +220,7 @@ public class WhereDoesTheWindFarmGo {
 
     static WorldMap priceMap() {
         return map("What does the electricity cost?", possible(), square -> price(square).perMegawattHour(),
-                "Price", "€/MWh", 36, 40, 44, 50);
+                "Price", "€/MWh", 70, 75, 80, 90);
     }
 
     static final List<Color> COLORS = List.of(new Color(0xF6E27A), new Color(0x9CCB6B), new Color(0x3FA79A),

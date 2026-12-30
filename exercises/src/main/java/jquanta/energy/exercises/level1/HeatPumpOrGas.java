@@ -83,6 +83,10 @@ public class HeatPumpOrGas {
         List<ClimateSquare> squares = ClimateSquare.fromResource("/data/europe/era5/climate_2025.csv");
         ClimateSquare tromso = ClimateSquare.closest(squares, new GeoPlace(69.65, 18.96));
         System.out.println("Tromsø: " + kwh(heat(tromso)));
+        Euro gasNow = netherlands.gas().cost(gas);
+        Euro pumpNow = netherlands.electricity().cost(electricity);
+        // Better walls let half as much heat through. So everything is half as much, on every day
+        System.out.println("With better walls: gas " + gasNow.times(0.5) + ", heat pump " + pumpNow.times(0.5));
     }
 
     /** Step 1: how much heat goes out through the walls, the windows and the roof when it is this cold? */

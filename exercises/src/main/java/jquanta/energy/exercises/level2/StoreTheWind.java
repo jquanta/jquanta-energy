@@ -71,6 +71,8 @@ public class StoreTheWind {
         System.out.printf("%,.0f cars%n", Math.ceil(GIGAWATT_HOUR.divide(new Energy(30, Energy.Unit.kWh)).si));
         System.out.printf("A block of 35 t, 100 m up: %.1f kWh%n", 35_000 * 9.81 * 100 / 3.6e6);
         System.out.printf("Norway: %.0f dark weeks%n", new Energy(87, Energy.Unit.TWh).divide(DARK_WEEK).si);
+        System.out.printf("Batteries: %.0f million dollars for 1 GWh, %.0f billion for the dark week%n",
+                dollarsForBatteries(GIGAWATT_HOUR) / 1e6, dollarsForBatteries(DARK_WEEK) / 1e9);
     }
 
     /** Step 1: how many homes can use this for a day? */
@@ -123,6 +125,11 @@ public class StoreTheWind {
     static double caves(Energy back) {
         Energy oneCave = new Energy(216, Energy.Unit.GWh).scaleBy(0.6);
         return back.divide(oneCave).si;
+    }
+
+    /** Extra: in 2026, a complete battery for the power grid costs 109 dollars for every kWh, on average in the world. */
+    static double dollarsForBatteries(Energy back) {
+        return 109 * back.getInUnit(Energy.Unit.kWh);
     }
 
     /** Such as "0.29 km²" for a large area, and "16,313 m²" for a small one. */

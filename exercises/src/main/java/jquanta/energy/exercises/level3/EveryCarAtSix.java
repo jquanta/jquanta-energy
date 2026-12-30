@@ -78,6 +78,19 @@ public class EveryCarAtSix {
         // Extra challenges
         System.out.printf("With heat pumps on the coldest day: %.0f kW%n", kw(homes.get(busiest).add(new Power(1.31 * 300, Power.Unit.kW))));
         System.out.printf("Most smart cars: %d%n", most(homes));
+        List<Power> atTwo = atTwo(homes, cars);
+        System.out.printf("All start at 2:00: %.0f kW at %s%n", kw(atTwo.get(busiest(atTwo))), time(busiest(atTwo)));
+        for (double charger : new double[] {11, 7.4, 3.7}) {
+            Charging plan = (street, some) -> atOnce(street, some, new Power(charger, Power.Unit.kW));
+            List<Power> street = plan.street(homes, cars);
+            System.out.printf("Chargers of %.1f kW: 100 cars %.0f kW", charger, kw(street.get(busiest(street))));
+            for (int count : new int[] {50, 60, 75, 100}) {
+                System.out.printf(", %d cars %.1f%%", count, 100 * chance(count, plan));
+            }
+            System.out.println();
+        }
+        System.out.printf("Full at 4:00: %d of 100 smart cars, at 7:00: %d%n", full(homes, cars, FOUR_O_CLOCK),
+                full(homes, cars, LEAVE));
     }
 
     /** What an average home uses on a day in December, and on a holiday in May. Ready for you. */
@@ -123,17 +136,26 @@ public class EveryCarAtSix {
 
     /** What the charger gives in one quarter: 2.75 kWh, or less if the car needs less. */
     static Energy inQuarter(Energy stillNeeds) {
-        Energy most = CHARGER.multiply(QUARTER);
+        return inQuarter(stillNeeds, CHARGER);
+    }
+
+    private static Energy inQuarter(Energy stillNeeds, Power charger) {
+        Energy most = charger.multiply(QUARTER);
         return stillNeeds.lt(most) ? stillNeeds : most;
     }
 
     /** Step 2: every car starts when it comes home. */
     static List<Power> atOnce(List<Power> homes, List<Car> cars) {
+        return atOnce(homes, cars, CHARGER);
+    }
+
+    /** Extra: the same, with another charger. */
+    static List<Power> atOnce(List<Power> homes, List<Car> cars, Power charger) {
         List<Power> street = new ArrayList<>(homes);
         for (Car car : cars) {
             Energy needs = car.needs();
             for (int i = car.arrives(); needs.gt(Energy.ZERO); i++) {
-                Energy energy = inQuarter(needs);
+                Energy energy = inQuarter(needs, charger);
                 street.set(i, street.get(i).add(energy.divide(QUARTER)));
                 needs = needs.subtract(energy);
             }
@@ -163,11 +185,7 @@ public class EveryCarAtSix {
     static List<Power> smart(List<Power> homes, List<Car> cars) {
         List<Power> street = new ArrayList<>(homes);
         for (Car car : cars) {
-            List<Integer> quarters = new ArrayList<>();
-            for (int i = car.arrives(); i < LEAVE; i++) {
-                quarters.add(i);
-            }
-            quarters.sort(Comparator.comparingDouble(i -> street.get(i).si));
+            List<Integer> quarters = quietest(street, car);
             Energy needs = car.needs();
             for (int i = 0; needs.gt(Energy.ZERO); i++) {
                 Energy energy = inQuarter(needs);
@@ -177,6 +195,16 @@ public class EveryCarAtSix {
             }
         }
         return street;
+    }
+
+    /** Step 4: all quarters that this car can use, the quietest one first. */
+    private static List<Integer> quietest(List<Power> street, Car car) {
+        List<Integer> quarters = new ArrayList<>();
+        for (int i = car.arrives(); i < LEAVE; i++) {
+            quarters.add(i);
+        }
+        quarters.sort(Comparator.comparingDouble(i -> street.get(i).si));
+        return quarters;
     }
 
     /** Step 5: a battery next to the transformer gives everything above 400 kW. How large must it be? */
@@ -214,6 +242,35 @@ public class EveryCarAtSix {
             cars.addAll(cars(20, random));
         }
         return cars.size() - 20;
+    }
+
+    private static final int TWO_O_CLOCK = 56;
+    private static final int FOUR_O_CLOCK = 64;
+
+    /** Extra: every car waits for the cheap hour, and then they all start together. */
+    static List<Power> atTwo(List<Power> homes, List<Car> cars) {
+        return atOnce(homes, cars.stream()
+                .map(car -> new Car(car.home(), Math.max(car.arrives(), TWO_O_CLOCK), car.needs())).toList());
+    }
+
+    /** Extra: how many smart cars are full before this quarter begins? */
+    static int full(List<Power> homes, List<Car> cars, int before) {
+        List<Power> street = homes;
+        int full = 0;
+        for (Car car : cars) {
+            List<Power> withCar = smart(street, List.of(car));
+            int last = 0;
+            for (int i = 0; i < QUARTERS; i++) {
+                if (withCar.get(i).gt(street.get(i))) {
+                    last = i;
+                }
+            }
+            if (last < before) {
+                full++;
+            }
+            street = withCar;
+        }
+        return full;
     }
 
     /** Step 4: the street with and without a plan. */
