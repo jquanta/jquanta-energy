@@ -118,7 +118,7 @@ Energy is about money too. In your class, there may be a family that can't pay f
 **Can you trust the numbers?**
 
 - **Heat pump or gas boiler?, step 6:** gas is cheap in Budapest, because the government decides the price. Is that a real price?
-- **Where does the wind farm go?, step 4:** our price is lower than the real one. Why can the best place still be right?
+- **Where does the wind farm go?, step 4:** another study finds a price that is a fifth higher. Why can the best place still be right?
 - **Why so many volts?, step 4:** at 110 kV, the program calculates the heat without any problem. Why can't the line carry 600 MW at all?
 - **A week without wind, step 2:** our model gives 15 GWh, and the weather institute 17. Is that good enough?
 - **Every car charges at six, step 2:** you decide when people come home. What if you are wrong?

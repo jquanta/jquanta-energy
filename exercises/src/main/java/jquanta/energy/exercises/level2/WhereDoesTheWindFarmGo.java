@@ -31,12 +31,12 @@ public class WhereDoesTheWindFarmGo {
     /** Turbines take wind from each other, and sometimes one is broken. So 85% is left. */
     static final double LEFT = 0.85;
 
-    /** One turbine, with everything that costs the same everywhere. */
-    static final Euro FIXED = new Euro(15_900_000);
+    /** One turbine, with everything that costs the same everywhere, such as a part of the transformer at sea. */
+    static final Euro FIXED = new Euro(40_500_000);
     /** The pole that carries it gets longer and thicker in deeper water. */
-    static final Euro FOR_METER_OF_DEPTH = new Euro(165_000);
+    static final Euro FOR_METER_OF_DEPTH = new Euro(75_000);
     /** Its part of the cable to the coast. */
-    static final Euro FOR_KILOMETER_OF_CABLE = new Euro(42_000);
+    static final Euro FOR_KILOMETER_OF_CABLE = new Euro(76_000);
     /** In deeper water, you can't put a pole on the bottom anymore. */
     static final Length TOO_DEEP = new Length(60, Length.Unit.m);
     /** What you pay every year: a tenth of the cost, for the loan and for the repairs. */
@@ -111,7 +111,7 @@ public class WhereDoesTheWindFarmGo {
 
     static WorldMap priceMap() {
         return map("What does the electricity cost?", possible(), square -> price(square).perMegawattHour(),
-                "Price", "€/MWh", 36, 40, 44, 50);
+                "Price", "€/MWh", 70, 75, 80, 90);
     }
 
     static final List<Color> COLORS = List.of(new Color(0xF6E27A), new Color(0x9CCB6B), new Color(0x3FA79A),
