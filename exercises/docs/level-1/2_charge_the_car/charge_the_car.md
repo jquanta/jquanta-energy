@@ -11,7 +11,7 @@ Imagine a baker who gives you money to take bread. That only happens when there 
 - **Level:** 1, from about 13 years old
 - **Energy:** why the price of electricity changes every hour, and what a negative price is
 - **Java:** lists, looking for the lowest value, and negative numbers
-- **You get:** the real price of every hour in 26 countries, and the code for a map of Europe
+- **You get:** [the real price of every hour](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/resources/data/europe/ember/2026-05-01.csv) in 26 countries, and the code for a map of Europe
 
 Guess first: if you always wait for the cheapest hour of the night, how much do you save in a year? €10, €150, or €1,000?
 
@@ -207,7 +207,7 @@ for (List<HourPrice> night : nights(year)) {
 return total;
 ```
 
-For the smart car, you have a method already that finds the cheapest hour of a list. The prices of the year are in `PriceTable.fromResource("/data/europe/ember/year_2025.csv")`.
+For the smart car, you have a method already that finds the cheapest hour of a list. [The prices of the year](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/resources/data/europe/ember/year_2025.csv) are in `PriceTable.fromResource("/data/europe/ember/year_2025.csv")`.
 
 </details>
 

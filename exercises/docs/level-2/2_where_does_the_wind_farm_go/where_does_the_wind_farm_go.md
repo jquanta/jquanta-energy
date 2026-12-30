@@ -11,7 +11,7 @@ You will build a wind farm of **1 gigawatt** there: 67 turbines, each higher tha
 - **Level:** 2, from about 15 years old
 - **Energy:** the power of the wind, and what decides the price of electricity
 - **Java:** a `Map` from wind to hours, sorting by your own rule, and maps in colors
-- **You get:** the wind and the depth of the whole North Sea, a real design of a turbine, and the code for the map
+- **You get:** [the wind and the depth of the whole North Sea](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/resources/data/europe/era5/north_sea_2025.csv), a real design of a turbine, and the code for the map
 
 Guess first: the wind in the far north is 17% stronger than near the Dutch coast. Is that enough to pay for a longer cable?
 
@@ -21,7 +21,7 @@ Wind is air that moves. If the wind blows twice as fast, every bit of air has 4 
 
 But a turbine has a limit. Ours reaches its largest power, **15 megawatts**, at 10.6 meters per second. When the wind is stronger, it doesn't give more. With less than 3 m/s, it stands still. In a heavy storm, above 25 m/s, it stops to stay safe.
 
-The library knows this already: `TURBINE.power(wind)` gives you the power in any wind. Look at `WindTurbine` if you want to see how.
+The library knows this already: `TURBINE.power(wind)` gives you the power in any wind. Look at [`WindTurbine`](https://github.com/jquanta/jquanta-energy/blob/master/lib/src/main/java/jquanta/energy/grid/WindTurbine.java) if you want to see how.
 
 ## Step 1: a map of the wind
 
@@ -108,7 +108,7 @@ Building at sea is expensive. Our price list has three lines, for one turbine:
 
 In deep water, the steel pole under the turbine has to be longer, but also much thicker.
 
-1. Finish the method `cable`. `COAST` has 14 places where a cable can come on land. Which one is the closest?
+1. Finish the method `cable`. [`COAST`](https://github.com/jquanta/jquanta-energy/blob/master/exercises/src/main/java/jquanta/energy/exercises/level2/WhereDoesTheWindFarmGo.java#L46-L53) has 14 places where a cable can come on land. Which one is the closest?
 2. Finish the method `cost`. What does one turbine cost in both squares?
 
 <details>
