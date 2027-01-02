@@ -204,7 +204,7 @@ same</strong>, or <strong>nearly twice as much</strong>?</p>
 <h2 id="step-1-a-map-of-the-wind">Step 1: a map of the wind</h2>
 <p>Open
 <code>exercises/src/main/java/jquanta/energy/exercises/level2/WhereDoesTheWindFarmGo.java</code>.
-Every <code>WindSquare</code> has a <code>center</code>, a
+Every <a href="https://github.com/jquanta/jquanta-energy/blob/master/lib/src/main/java/jquanta/energy/weather/WindSquare.java"><code>WindSquare</code></a> has a <code>center</code>, a
 <code>depth</code>, and its <code>wind</code>: a <code>Map</code> that
 tells for each speed how long it blew that hard in 2025.</p>
 <ol type="1">
@@ -356,7 +356,7 @@ the best places? Show them with <code>priceMap()</code>.</li>
 <details>
 <summary>Hint: sorting</summary>
 
-<p>An <code>EnergyPrice</code> knows how to compare itself. So you only
+<p>An <a href="https://github.com/jquanta/jquanta-energy/blob/master/lib/src/main/java/jquanta/energy/market/EnergyPrice.java"><code>EnergyPrice</code></a> knows how to compare itself. So you only
 have to say what to sort by:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span><span class="op">&lt;</span>WindSquare<span class="op">&gt;</span> sorted <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;(</span>squares<span class="op">);</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sorted<span class="op">.</span><span class="fu">sort</span><span class="op">(</span><span class="bu">Comparator</span><span class="op">.</span><span class="fu">comparing</span><span class="op">(</span></span>
@@ -457,7 +457,7 @@ at the best place? A home uses about 2,500 kWh a year.</li>
 <li>How many square meters of solar panels make as much as
 <strong>one</strong> turbine: near Utrecht, and near Seville in Spain?
 The method <code>panels</code> is ready for you. The sunshine is in
-<code>ClimateSquare</code>.</li>
+<a href="https://github.com/jquanta/jquanta-energy/blob/master/lib/src/main/java/jquanta/energy/weather/ClimateSquare.java"><code>ClimateSquare</code></a>.</li>
 </ol>
 <details>
 <summary>Hint</summary>

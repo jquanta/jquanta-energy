@@ -30,7 +30,7 @@ The library knows this already: `TURBINE.power(wind)` gives you the power in any
 
 ## Step 1: a map of the wind
 
-Open `exercises/src/main/java/jquanta/energy/exercises/level2/WhereDoesTheWindFarmGo.java`. Every `WindSquare` has a `center`, a `depth`, and its `wind`: a `Map` that tells for each speed how long it blew that hard in 2025.
+Open `exercises/src/main/java/jquanta/energy/exercises/level2/WhereDoesTheWindFarmGo.java`. Every [`WindSquare`](https://github.com/jquanta/jquanta-energy/blob/master/lib/src/main/java/jquanta/energy/weather/WindSquare.java) has a `center`, a `depth`, and its `wind`: a `Map` that tells for each speed how long it blew that hard in 2025.
 
 1. Finish the method `averageWind`. A wind that blows for 700 hours counts for more than one that blows for 10 hours.
 2. How strong is the wind near the Dutch coast, `at(52.5, 4)`, and in the middle of the sea, `at(55.5, 4.5)`?
@@ -146,7 +146,7 @@ What must your electricity cost, to pay for all this? You borrow the money, and 
 <details>
 <summary>Hint: sorting</summary>
 
-An `EnergyPrice` knows how to compare itself. So you only have to say what to sort by:
+An [`EnergyPrice`](https://github.com/jquanta/jquanta-energy/blob/master/lib/src/main/java/jquanta/energy/market/EnergyPrice.java) knows how to compare itself. So you only have to say what to sort by:
 
 ```java
 List<WindSquare> sorted = new ArrayList<>(squares);
@@ -205,7 +205,7 @@ There are turbines that float, tied to the bottom with chains. For them, the dep
 Could you do the same with solar panels? They turn about 20% of the sunlight into electricity, and a part of that gets lost.
 
 1. How many homes get their electricity from your farm of 67 turbines, at the best place? A home uses about 2,500 kWh a year.
-2. How many square meters of solar panels make as much as **one** turbine: near Utrecht, and near Seville in Spain? The method `panels` is ready for you. The sunshine is in `ClimateSquare`.
+2. How many square meters of solar panels make as much as **one** turbine: near Utrecht, and near Seville in Spain? The method `panels` is ready for you. The sunshine is in [`ClimateSquare`](https://github.com/jquanta/jquanta-energy/blob/master/lib/src/main/java/jquanta/energy/weather/ClimateSquare.java).
 
 <details>
 <summary>Hint</summary>

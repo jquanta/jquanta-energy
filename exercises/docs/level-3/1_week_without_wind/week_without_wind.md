@@ -98,7 +98,7 @@ On the bottom of the North Sea are cables between the countries. Electricity goe
 <details>
 <summary>Hint</summary>
 
-Go through `Interconnector.NORTH_SEA`, and look only at the cables with `cable.touches(HOME)`. If `to(cable, hour).equals(HOME)`, then the electricity comes in. Otherwise, take away the `cable.capacity()`.
+Go through [`Interconnector.NORTH_SEA`](https://github.com/jquanta/jquanta-energy/blob/master/lib/src/main/java/jquanta/energy/grid/Interconnector.java#L23-L29), and look only at the cables with `cable.touches(HOME)`. If `to(cable, hour).equals(HOME)`, then the electricity comes in. Otherwise, take away the `cable.capacity()`.
 
 </details>
 
